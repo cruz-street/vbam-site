@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- **DRAFT, not for publish (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line, Physician JSON-LD, working-parent FAQ block. Contains `[CONFIRM: ...]` placeholders; unconfirmed FAQ answers are excluded from FAQPage schema.
+- **Pending Jesse merge (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line (Humana included), Physician JSON-LD, openingHoursSpecification (Mon-Fri 8-12, 1-5), honest working-parent FAQ (no extended hours, no new-patient time promise); all four answers in FAQPage JSON-LD. Facts confirmed by Jesse.
 
 ### Changed
 - **`staging` branch retired (2026-11-06; NOT live until merged).** Pushes to `main` now also deploy the same build to the `verobeachadultmedicine` Pages project (`--branch=main`), so `verobeachadultmedicine.pages.dev` mirrors main; the `staging` push trigger and deploy step are removed. Workflow is now PR to `main`, preview link on the PR, Jesse approves. CLAUDE.md Rules 16-17 and the workflow section rewritten to match. The Pages project's production_branch moves from `staging` to `main`.

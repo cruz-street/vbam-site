@@ -33,13 +33,11 @@ export const metadata: Metadata = {
 };
 
 // FAQPage mirrors PRIMARY_CARE_FAQS exactly (answers are rendered in the HTML, hidden).
-// Working-parent FAQs are DRAFT: any answer still carrying a [CONFIRM: ...] placeholder is
-// excluded from the schema so an unverified fact can never be machine-published.
 const WORKING_PARENT_FAQS = PRIMARY_CARE_WORKING_PARENT.faqs;
 const FAQ_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [...PRIMARY_CARE_FAQS, ...WORKING_PARENT_FAQS.filter((f) => !f.a.includes('[CONFIRM'))].map((f) => ({
+  mainEntity: [...PRIMARY_CARE_FAQS, ...WORKING_PARENT_FAQS].map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -56,6 +54,10 @@ const CLINIC_JSON_LD = {
   telephone: '+1-772-569-3212',
   medicalSpecialty: 'Internal Medicine',
   isAcceptingNewPatients: true,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '12:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '13:00', closes: '17:00' },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: PRACTICE_INFO.address.street,
@@ -220,7 +222,7 @@ export default function PrimaryCarePage() {
         </div>
       </section>
 
-      {/* Working-parent FAQ (DRAFT: [CONFIRM] placeholders must be resolved before publish) */}
+      {/* Working-parent FAQ (facts confirmed by Jesse 2026-12-01) */}
       <section className="bg-vbam-foam" style={section}>
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12">
           <ScrollReveal>
