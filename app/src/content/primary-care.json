@@ -3,7 +3,11 @@
     "eyebrow": "Primary Care in Vero Beach",
     "heading": "Want a primary care doctor who",
     "headingItalic": "knows you by name?",
-    "subhead": "Vero Beach Adult Medicine is adult primary care from Dr. Patricia Stewart, a board-certified internal medicine physician. We're accepting new patients."
+    "subhead": "Vero Beach Adult Medicine is adult primary care from Dr. Patricia Stewart, a board-certified internal medicine physician. We're accepting new patients.",
+    "ctaInsuranceLine": "Most major plans accepted, including Florida Blue, United Healthcare, Cigna, Aetna and Medicare. Self-pay welcome. [CONFIRM: Jesse to approve plan list; live page also names Humana, which the paid KB list (Florida Blue, UHC, Cigna, Aetna, Medicare, Health First, FHCP, MultiPlan) does not]",
+    "ctaTextLabel": "Text our office",
+    "ctaBookLabel": "Book online",
+    "ctaBookHref": "/contact/#schedule"
   },
   "role": {
     "eyebrow": "Your Primary Care Doctor",
@@ -71,5 +75,27 @@
     "bookLabel": "Book an Appointment →",
     "bookHref": "/contact/#schedule",
     "textLine": "Prefer to text? Text our office at"
+  },
+  "workingParent": {
+    "heading": "Busy schedule?",
+    "headingItalic": "Here's how it works.",
+    "faqs": [
+      {
+        "q": "Can I get a same-week appointment?",
+        "a": "Sick visits: call or message us in the morning and we make every effort to fit established patients in the same day; when our schedule is full, virtual care gives you a prompt option. Routine and new-patient visits: [CONFIRM: typical wait for a new-patient first visit and for a routine follow-up, and whether same-week slots are held. Not in KB or on site]"
+      },
+      {
+        "q": "Do you have lunch-hour or evening appointments?",
+        "a": "Our office is open Monday through Friday, 8:00 am to 12:00 pm and 1:00 pm to 5:00 pm, closed for lunch, and closed weekends. [CONFIRM: Jesse/Dr. Stewart to confirm these hours are current and whether any early, lunch-hour or evening visit times exist; site lists none]. When the office is closed, our after-hours care team can help by phone or video."
+      },
+      {
+        "q": "What happens when I register as a new patient?",
+        "a": "Register online in a few minutes, or call or text (772) 569-3212. Your first appointment is longer than a standard visit so Dr. Stewart can understand your full health picture. [CONFIRM: steps after registration, records transfer, and the forms to bring or complete before the first visit]"
+      },
+      {
+        "q": "Will you take my insurance, and how do I know before I come in?",
+        "a": "We accept most major plans, including Florida Blue, United Healthcare, Cigna, Aetna and Medicare, and self-pay is welcome. Call (772) 569-3212 and we'll verify your specific plan before your first visit. [CONFIRM: final plan list, including whether Humana is accepted]"
+      }
+    ]
   }
 }

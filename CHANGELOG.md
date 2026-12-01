@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- **DRAFT, not for publish (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line, Physician JSON-LD, working-parent FAQ block. Contains `[CONFIRM: ...]` placeholders; unconfirmed FAQ answers are excluded from FAQPage schema.
+
 ### Changed
 - **`staging` branch retired (2026-11-06; NOT live until merged).** Pushes to `main` now also deploy the same build to the `verobeachadultmedicine` Pages project (`--branch=main`), so `verobeachadultmedicine.pages.dev` mirrors main; the `staging` push trigger and deploy step are removed. Workflow is now PR to `main`, preview link on the PR, Jesse approves. CLAUDE.md Rules 16-17 and the workflow section rewritten to match. The Pages project's production_branch moves from `staging` to `main`.
 - **Docs no longer say Klara or Phreesia are in use (2026-11-06; docs only, no site change).** Both practices moved to Yosi for scheduling and texting. Marked the old Klara widget and secret notes in `.claude/memory/MEMORY.md` as historical or obsolete, and changed the `utm_source` examples in `docs/attribution.md` to Yosi and Mailchimp. Earlier changelog and decision entries are kept as the record.
