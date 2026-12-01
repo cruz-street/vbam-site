@@ -7,3 +7,4 @@ export const PRIMARY_CARE_NEAR_YOU = data.nearYou;
 export const PRIMARY_CARE_INSURANCE = data.insurance;
 export const PRIMARY_CARE_FAQS = data.faqs as { q: string; a: string }[];
 export const PRIMARY_CARE_CTA = data.cta;
+export const PRIMARY_CARE_WORKING_PARENT = data.workingParent;

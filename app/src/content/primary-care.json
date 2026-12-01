@@ -3,7 +3,11 @@
     "eyebrow": "Primary Care in Vero Beach",
     "heading": "Want a primary care doctor who",
     "headingItalic": "knows you by name?",
-    "subhead": "Vero Beach Adult Medicine is adult primary care from Dr. Patricia Stewart, a board-certified internal medicine physician. We're accepting new patients."
+    "subhead": "Vero Beach Adult Medicine is adult primary care from Dr. Patricia Stewart, a board-certified internal medicine physician. We're accepting new patients.",
+    "ctaInsuranceLine": "Most major plans accepted, including Florida Blue, United Healthcare, Cigna, Aetna, Humana and Medicare. Self-pay welcome.",
+    "ctaTextLabel": "Text our office",
+    "ctaBookLabel": "Book online",
+    "ctaBookHref": "/contact/#schedule"
   },
   "role": {
     "eyebrow": "Your Primary Care Doctor",
@@ -71,5 +75,27 @@
     "bookLabel": "Book an Appointment →",
     "bookHref": "/contact/#schedule",
     "textLine": "Prefer to text? Text our office at"
+  },
+  "workingParent": {
+    "heading": "Busy schedule?",
+    "headingItalic": "Here's how it works.",
+    "faqs": [
+      {
+        "q": "Can I get a same-day appointment when my child or I am sick?",
+        "a": "Call or message us in the morning. We make every effort to accommodate same-day sick visits for registered patients. When our schedule is full, virtual care provides a prompt alternative so you're not left waiting."
+      },
+      {
+        "q": "Do you have early-morning, lunch-hour or evening appointments?",
+        "a": "Our office is open Monday through Friday, 8:00 am to 12:00 pm and 1:00 pm to 5:00 pm. We are closed for lunch from 12:00 to 1:00 pm and on weekends, and we do not offer evening hours. If your schedule is tight, ask for one of our early-morning or late-afternoon slots, and you can register online any time, day or night."
+      },
+      {
+        "q": "What happens when I register as a new patient?",
+        "a": "Register online and our team will reach out to schedule your first visit. Your first appointment is longer than a standard visit so Dr. Stewart can understand your full health picture. If you have relevant medical records or lab results, we'll help with a records request."
+      },
+      {
+        "q": "Will you take my insurance, and how do I know before I come in?",
+        "a": "We accept most major plans, including Florida Blue, United Healthcare, Cigna, Aetna, Humana and Medicare, and self-pay is welcome. Call (772) 569-3212 and we'll verify your specific plan before your first visit."
+      }
+    ]
   }
 }

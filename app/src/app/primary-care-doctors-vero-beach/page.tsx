@@ -12,6 +12,7 @@ import {
   PRIMARY_CARE_INSURANCE,
   PRIMARY_CARE_FAQS,
   PRIMARY_CARE_CTA,
+  PRIMARY_CARE_WORKING_PARENT,
 } from '@/content/primary-care';
 import { NEW_PATIENTS_WHO } from '@/content/new-patients';
 import { NEW_PATIENT_REGISTRATION } from '@/content/for-patients';
@@ -32,10 +33,11 @@ export const metadata: Metadata = {
 };
 
 // FAQPage mirrors PRIMARY_CARE_FAQS exactly (answers are rendered in the HTML, hidden).
+const WORKING_PARENT_FAQS = PRIMARY_CARE_WORKING_PARENT.faqs;
 const FAQ_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: PRIMARY_CARE_FAQS.map((f) => ({
+  mainEntity: [...PRIMARY_CARE_FAQS, ...WORKING_PARENT_FAQS].map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -52,6 +54,10 @@ const CLINIC_JSON_LD = {
   telephone: '+1-772-569-3212',
   medicalSpecialty: 'Internal Medicine',
   isAcceptingNewPatients: true,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '12:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '13:00', closes: '17:00' },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: PRACTICE_INFO.address.street,
@@ -60,6 +66,17 @@ const CLINIC_JSON_LD = {
     postalCode: '32960',
     addressCountry: 'US',
   },
+};
+
+// Physician fields mirror /about/ (name, specialty) and the visible bio on this page; no degree,
+// hospital or training is asserted. Links to the one practice entity via @id.
+const PHYSICIAN_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: 'Dr. Patricia Stewart',
+  medicalSpecialty: 'Internal Medicine',
+  url: `${SITE}/about/`,
+  worksFor: { '@type': 'MedicalClinic', '@id': `${SITE}/#localbusiness`, name: 'Vero Beach Adult Medicine' },
 };
 
 const BREADCRUMB_JSON_LD = buildBreadcrumbJsonLd([
@@ -94,6 +111,7 @@ export default function PrimaryCarePage() {
     <main>
       <JsonLd data={FAQ_JSON_LD} />
       <JsonLd data={CLINIC_JSON_LD} />
+      <JsonLd data={PHYSICIAN_JSON_LD} />
       <JsonLd data={BREADCRUMB_JSON_LD} />
 
       <PageHero
@@ -108,9 +126,18 @@ export default function PrimaryCarePage() {
               {NEW_PATIENT_REGISTRATION.buttonLabel} →
             </Link>
             <a href={`tel:${PRACTICE_INFO.phoneTel}`} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
-              {PRACTICE_INFO.phone}
+              Call {PRACTICE_INFO.phone}
             </a>
+            <a href={PRACTICE_INFO.smsHref} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
+              {PRIMARY_CARE_HERO.ctaTextLabel}
+            </a>
+            <Link href={PRIMARY_CARE_HERO.ctaBookHref} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
+              {PRIMARY_CARE_HERO.ctaBookLabel}
+            </Link>
           </div>
+          <p className="font-inter font-[300] text-vbam-atlantic/[.82] mx-auto text-center" style={{ fontSize: 14, marginTop: 16, maxWidth: 560 }}>
+            {PRIMARY_CARE_HERO.ctaInsuranceLine}
+          </p>
         </ScrollReveal>
       </PageHero>
 
@@ -192,6 +219,18 @@ export default function PrimaryCarePage() {
               </Link>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Working-parent FAQ (facts confirmed by Jesse 2026-12-01) */}
+      <section className="bg-vbam-foam" style={section}>
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12">
+          <ScrollReveal>
+            <h2 className="font-fraunces font-[400] text-vbam-atlantic text-center" style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.015em', marginBottom: 56 }}>
+              {PRIMARY_CARE_WORKING_PARENT.heading} <em className="font-cormorant italic text-grad-sunrise">{PRIMARY_CARE_WORKING_PARENT.headingItalic}</em>
+            </h2>
+          </ScrollReveal>
+          <FaqAccordion faqs={WORKING_PARENT_FAQS} />
         </div>
       </section>
 
