@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- **DRAFT, needs Casey and Dr. Cruz approval before merge (2026-12-02):** Cleveland Clinic plans (including Aetna Cleveland Clinic) are not accepted. For Patients insurance note and the "Do you accept my insurance?" FAQ now say so and point to self-pay. Wording is option A of three; exact plan names pending from Casey. Copy only, no layout change.
+- **DRAFT, needs Casey and Dr. Cruz approval before merge (2026-12-02):** Cleveland Clinic plan interruption notice. For Patients insurance note and the "Do you accept my insurance?" FAQ now tell families to call the office and mention self-pay. Wording is the "interruption" option; a softer "please call us" option is also on offer; exact plan names pending from Casey. Copy only, no layout change.
 
 - **Pending Jesse merge (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line (Humana included), Physician JSON-LD, openingHoursSpecification (Mon-Fri 8-12, 1-5), honest working-parent FAQ (no extended hours, no new-patient time promise); all four answers in FAQPage JSON-LD. Facts confirmed by Jesse.
 

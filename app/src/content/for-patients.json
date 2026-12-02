@@ -52,7 +52,7 @@
       "label": "See the pediatrics plan list →",
       "href": "https://www.verobeachpediatrics.com/accepted-health-insurance-plans/?utm_source=verobeachadultmedicine&utm_medium=referral&utm_campaign=peds-crosslink&utm_content=insurance"
     },
-    "note": "We do not accept Cleveland Clinic plans, including Aetna Cleveland Clinic. Not sure about your plan, or don't see it? Call (772) 569-3212 and we'll verify your coverage.",
+    "note": "We are experiencing an interruption in our ability to see patients under Cleveland Clinic plans, from any insurance carrier. If your plan is connected to Cleveland Clinic, please call our office for more information at (772) 569-3212. Self-pay is welcome, and our office can provide rates. Don't see your plan? Call and we'll verify your coverage.",
     "groups": [
       {
         "label": "National Carriers",
@@ -92,7 +92,7 @@
     },
     {
       "q": "Do you accept my insurance?",
-      "a": "We accept most major insurance plans including Medicare, Blue Cross Blue Shield, Aetna, Cigna, United Healthcare, and others. We do not accept Cleveland Clinic plans, including Aetna Cleveland Clinic. Check your card for the words Cleveland Clinic, and call our office to verify your plan before your first visit. Self-pay is also available; call for current rates."
+      "a": "We accept most major insurance plans including Medicare, Blue Cross Blue Shield, Aetna, Cigna, United Healthcare, and others. We are experiencing an interruption in our ability to see patients under Cleveland Clinic plans, from any insurance carrier. If your plan is connected to Cleveland Clinic, please call our office for more information. Otherwise, call to verify your plan before your first visit. Self-pay is welcome, and our office can provide rates."
     },
     {
       "q": "How do I transfer from Vero Beach Pediatrics?",
