@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { HERO } from '@/content/home';
 import LinkPhrase from '@/components/shared/LinkPhrase';
 import { DOCTORS } from '@/content/doctors';
+import { BOOK_ONLINE } from '@/lib/contact';
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -291,6 +292,15 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div id="hero-ctas" ref={ctasRef} className="flex gap-3 justify-center flex-wrap" style={{ marginTop: 36 }}>
+          <a
+            href={BOOK_ONLINE.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-btn btn-primary font-archivo text-[14px] font-[600] px-6 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
+            style={{ opacity: 0 }}
+          >
+            {BOOK_ONLINE.label} →
+          </a>
           <Link
             href="/for-patients/new-patient-registration/"
             className="hero-btn btn-primary font-archivo text-[14px] font-[600] px-6 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
