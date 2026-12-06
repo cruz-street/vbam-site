@@ -7,7 +7,7 @@ import { CONTACT_HERO, PRACTICE_INFO, CONTACT_INFO, CONTACT_SCHEDULING, CONTACT_
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumb-schema';
 import { holidayOpeningHoursSpecs } from '@/lib/holidays';
 import { HolidayNotice } from '@/components/HolidayNotice';
-import { CONTACT_CARD } from '@/lib/contact';
+import { CONTACT_CARD, BOOK_ONLINE } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Contact & Appointments',
@@ -196,7 +196,7 @@ export default function ContactPage() {
               <p className="font-inter font-[300] text-vbam-atlantic/70" style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>
                 {CONTACT_SCHEDULING.newTabPrompt}{' '}
                 <a
-                  href={CONTACT_SCHEDULING.newTabHref}
+                  href={BOOK_ONLINE.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-[600] text-vbam-coral hover:text-vbam-atlantic underline transition-colors"

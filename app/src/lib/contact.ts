@@ -21,3 +21,11 @@ export const CONTACT_CARD = {
   href: "/vero-beach-pediatrics-and-adult-medicine.vcf",
   label: "Save us to your contacts",
 };
+
+// Online booking (Yosi). One place to change the URL. Every "Book online" button
+// and the /contact/ "open in a new tab" link use it, and BookOnlineTracking
+// matches clicks on it by href.
+export const BOOK_ONLINE = {
+  href: "https://schedule.yosicare.com/2ce5dea52d9c2339d2eb678d5eb3f7b8",
+  label: "Book online",
+};

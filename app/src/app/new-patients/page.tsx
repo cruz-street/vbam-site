@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/shared/PageHero';
+import BookOnlineButton from '@/components/shared/BookOnlineButton';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import JsonLd from '@/components/shared/JsonLd';
 import LinkPhrase from '@/components/shared/LinkPhrase';
@@ -127,6 +128,7 @@ export default function NewPatientsPage() {
       >
         <ScrollReveal delay={180}>
           <div className="flex gap-3 justify-center flex-wrap" style={{ marginTop: 32 }}>
+            <BookOnlineButton />
             <Link href={NEW_PATIENTS_CTA.bookHref} className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center gap-2 rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
               {NEW_PATIENTS_CTA.bookLabel}
             </Link>

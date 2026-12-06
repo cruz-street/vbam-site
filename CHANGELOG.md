@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- **"Book online" button + click tracking (2026-12-06).** Yosi booking button (new tab) at the top of the home hero, `/new-patients/` and `/primary-care-doctors-vero-beach/`; URL lives in `BOOK_ONLINE` (`lib/contact.ts`) and also feeds the `/contact/` new-tab link. `BookOnlineTracking` pushes dataLayer `book_online_click` `{page_path, link_url}`. GTM/GA4 key-event setup is a separate step.
+
 - **Pending Jesse merge (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line (Humana included), Physician JSON-LD, openingHoursSpecification (Mon-Fri 8-12, 1-5), honest working-parent FAQ (no extended hours, no new-patient time promise); all four answers in FAQPage JSON-LD. Facts confirmed by Jesse.
 
 ### Changed
