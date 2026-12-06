@@ -118,7 +118,7 @@ export default function ServicesPage() {
                     {svc.title.startsWith("Women's") && (
                       <>
                         <Link href="/new-patients/#womens-health" className="hover:underline">
-                          Women's health here →
+                          Women&apos;s health here →
                         </Link>
                         <br />
                       </>
