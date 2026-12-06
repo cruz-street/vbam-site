@@ -10,6 +10,7 @@ import {
   NEW_PATIENTS_HERO,
   NEW_PATIENTS_ACCEPTING,
   NEW_PATIENTS_WHO,
+  NEW_PATIENTS_WOMENS,
   NEW_PATIENTS_INSURANCE,
   NEW_PATIENTS_FIRST_VISIT,
   NEW_PATIENTS_FAQS,
@@ -194,6 +195,25 @@ export default function NewPatientsPage() {
                   {NEW_PATIENTS_WHO.servicesLinkLabel}
                 </Link>
               </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Women's health (men explicitly welcome; copy only restates live site facts) */}
+      <section className="bg-vbam-foam" style={section}>
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12">
+          <ScrollReveal>
+            <div id="womens-health" style={{ scrollMarginTop: 96, maxWidth: 820 }}>
+              <p className="font-archivo font-[700] text-vbam-coral" style={eyebrow}>{NEW_PATIENTS_WOMENS.eyebrow}</p>
+              <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={h2}>
+                {NEW_PATIENTS_WOMENS.heading} <em className="font-cormorant italic text-grad-sunrise">{NEW_PATIENTS_WOMENS.headingItalic}</em>
+              </h2>
+              <p className="font-inter font-[300] text-vbam-atlantic/[.82]" style={{ ...bodyText, marginBottom: 16 }}>{NEW_PATIENTS_WOMENS.body}</p>
+              <p className="font-inter font-[300] text-vbam-atlantic/[.82]" style={{ ...bodyText, marginBottom: 16 }}>{NEW_PATIENTS_WOMENS.menLine}</p>
+              <Link href="/services/" className="font-archivo font-[700] text-vbam-coral hover:underline" style={{ fontSize: 14 }}>
+                {NEW_PATIENTS_WOMENS.linkLabel}
+              </Link>
             </div>
           </ScrollReveal>
         </div>

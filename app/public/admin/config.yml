@@ -208,6 +208,13 @@ collections:
               - { label: Heading, name: heading, widget: string }
               - { label: Heading — italic part, name: headingItalic, widget: string }
               - { label: Subhead, name: subhead, widget: string }
+          - label: Intro Section
+            name: intro
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading — italic part, name: headingItalic, widget: string }
+              - { label: Body, name: body, widget: text }
           - label: Services
             name: services
             widget: list

@@ -35,6 +35,14 @@
     ],
     "servicesLinkLabel": "See all services →"
   },
+  "womensHealth": {
+    "eyebrow": "Women's Health",
+    "heading": "Women's health, with a doctor who",
+    "headingItalic": "listens.",
+    "body": "Dr. Stewart is an internist with particular expertise in women's health. Annual exams, hormone health and perimenopause questions are part of regular primary care here, handled with depth and respect, with referrals for mammograms and DEXA scans coordinated for you.",
+    "menLine": "Men are every bit as welcome. Annual exams, preventive screenings and men's health are part of regular primary care here.",
+    "linkLabel": "See all services →"
+  },
   "insurance": {
     "eyebrow": "Insurance",
     "heading": "Will my insurance",
@@ -57,6 +65,10 @@
     {
       "q": "Who would my primary care doctor be?",
       "a": "Dr. Patricia Stewart, a board-certified internal medicine physician with more than 25 years in private practice and particular expertise in women's health."
+    },
+    {
+      "q": "Do you have a female primary care doctor in Vero Beach?",
+      "a": "Yes. Dr. Patricia Stewart is a board-certified internal medicine physician with more than 25 years in private practice and particular expertise in women's health, including annual exams, hormone health and perimenopause questions. Men's health is part of regular primary care here too, and men are welcome."
     },
     {
       "q": "Do you have an internal medicine doctor in Vero Beach?",
