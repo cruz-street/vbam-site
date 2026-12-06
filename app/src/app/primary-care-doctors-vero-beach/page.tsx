@@ -76,6 +76,7 @@ const PHYSICIAN_JSON_LD = {
   name: 'Dr. Patricia Stewart',
   medicalSpecialty: 'Internal Medicine',
   url: `${SITE}/about/`,
+  sameAs: ['https://npiregistry.cms.hhs.gov/provider-view/1649385618'],
   worksFor: { '@type': 'MedicalClinic', '@id': `${SITE}/#localbusiness`, name: 'Vero Beach Adult Medicine' },
 };
 

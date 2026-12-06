@@ -9,8 +9,8 @@ import { SERVICES_HERO, SERVICES, SERVICES_APPROACH, SERVICES_CTA, SERVICES_FAQ_
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumb-schema';
 
 export const metadata: Metadata = {
-  title: 'Services',
-  description: "Comprehensive adult primary care in Vero Beach — annual physicals, chronic condition management, same-day sick visits, women's and men's health, and more.",
+  title: 'Primary Care Services in Vero Beach, FL',
+  description: "Adult primary care in Vero Beach, FL: annual physicals, Medicare annual wellness visits, chronic condition management, same-day sick visits, and women's and men's health.",
   alternates: { canonical: 'https://verobeachadultmedicine.com/services/' },
 };
 

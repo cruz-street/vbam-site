@@ -77,6 +77,7 @@ const PHYSICIAN_JSON_LD = {
   description: NEW_PATIENTS_WHO.physician.lead,
   image: `${SITE}/images/dr-stewart-cutout.webp`,
   url: `${SITE}/about/`,
+  sameAs: ['https://npiregistry.cms.hhs.gov/provider-view/1649385618'],
   worksFor: { '@id': `${SITE}/#localbusiness` },
 };
 

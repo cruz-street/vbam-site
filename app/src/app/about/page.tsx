@@ -29,6 +29,7 @@ const PHYSICIAN_JSON_LD = {
   description: DR_STEWART.bio1,
   image: "https://verobeachadultmedicine.com/images/dr-stewart-cutout.webp",
   url: "https://verobeachadultmedicine.com/about/",
+  sameAs: ["https://npiregistry.cms.hhs.gov/provider-view/1649385618"],
   worksFor: {
     "@type": "MedicalOrganization",
     "@id": "https://verobeachadultmedicine.com/#localbusiness",
