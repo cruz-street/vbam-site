@@ -5,12 +5,12 @@ import ScrollReveal from '@/components/shared/ScrollReveal';
 import LinkPhrase from '@/components/shared/LinkPhrase';
 import JsonLd from '@/components/shared/JsonLd';
 import FaqAccordion from '@/components/for-patients/FaqAccordion';
-import { SERVICES_HERO, SERVICES, SERVICES_APPROACH, SERVICES_CTA, SERVICES_FAQ_SECTION, SERVICES_FAQS } from '@/content/services';
+import { SERVICES_HERO, SERVICES_INTRO, SERVICES, SERVICES_APPROACH, SERVICES_CTA, SERVICES_FAQ_SECTION, SERVICES_FAQS } from '@/content/services';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumb-schema';
 
 export const metadata: Metadata = {
   title: 'Primary Care Services in Vero Beach, FL',
-  description: "Adult primary care in Vero Beach, FL: annual physicals, Medicare annual wellness visits, chronic condition management, same-day sick visits, and women's and men's health.",
+  description: "Adult primary care in Vero Beach, FL: annual physicals, women's and men's health, chronic condition management, same-day sick visits, screenings and more.",
   alternates: { canonical: 'https://verobeachadultmedicine.com/services/' },
 };
 
@@ -78,6 +78,21 @@ export default function ServicesPage() {
         </div>
       </div>
 
+      {/* ── Intro ─── */}
+      <section className="bg-vbam-sand text-center" style={{ padding: 'clamp(32px, 5vw, 64px) 0 0' }}>
+        <div className="max-w-[760px] mx-auto px-5 sm:px-8 md:px-12">
+          <ScrollReveal>
+            <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={{ fontSize: 'clamp(24px, 3vw, 34px)', lineHeight: 1.15, letterSpacing: '-0.015em', marginBottom: 18 }}>
+              {SERVICES_INTRO.heading}{' '}
+              <em className="font-cormorant italic text-grad-sunrise">{SERVICES_INTRO.headingItalic}</em>
+            </h2>
+            <p className="font-inter font-[300] text-vbam-atlantic/[.82]" style={{ fontSize: 16, lineHeight: 1.7 }}>
+              <LinkPhrase text={SERVICES_INTRO.body} phrase="primary care doctor in Vero Beach" href="/primary-care-doctors-vero-beach/" />
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* ── Service cards ─── */}
       <section className="bg-vbam-foam" style={{ padding: 'clamp(40px, 7vw, 96px) 0' }}>
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12">
@@ -98,6 +113,19 @@ export default function ServicesPage() {
                   </p>
                   <p className="font-inter font-[300] text-vbam-atlantic/50" style={{ fontSize: 13, lineHeight: 1.6 }}>
                     {svc.detail}
+                  </p>
+                  <p className="font-archivo font-[700] text-vbam-coral" style={{ fontSize: 13, marginTop: 14 }}>
+                    {svc.title.startsWith("Women's") && (
+                      <>
+                        <Link href="/new-patients/#womens-health" className="hover:underline">
+                          Women's health here →
+                        </Link>
+                        <br />
+                      </>
+                    )}
+                    <Link href="/primary-care-doctors-vero-beach/" className="hover:underline">
+                      Primary care in Vero Beach →
+                    </Link>
                   </p>
                 </div>
               </ScrollReveal>

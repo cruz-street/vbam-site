@@ -26,9 +26,9 @@ const PAGE_URL = `${SITE}/primary-care-doctors-vero-beach/`;
 // near me" queries. /new-patients/ keeps "accepting new patients". Keep the two
 // titles distinct so they do not compete for the same query.
 export const metadata: Metadata = {
-  title: { absolute: 'Primary Care Doctor in Vero Beach, FL | Vero Beach Adult Medicine' },
+  title: { absolute: 'Primary Care Doctors in Vero Beach | Vero Beach Adult Medicine' },
   description:
-    'Looking for a primary care doctor in Vero Beach? Meet Dr. Patricia Stewart, a board-certified internal medicine physician accepting new adult patients. No membership fee.',
+    'Primary care doctors in Vero Beach for adults. Dr. Patricia Stewart, a board-certified internist with expertise in women\'s health. Men welcome. No membership fee.',
   alternates: { canonical: PAGE_URL },
 };
 
