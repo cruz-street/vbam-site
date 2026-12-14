@@ -5,6 +5,7 @@ import ScrollReveal from '@/components/shared/ScrollReveal';
 import RegistrationThankYouTracking from '@/components/for-patients/RegistrationThankYouTracking';
 import { NEW_PATIENT_REGISTRATION } from '@/content/for-patients';
 import YosiRegistrationButton from '@/components/for-patients/YosiRegistrationButton';
+import CrossPracticeRegistrationLink from '@/components/for-patients/CrossPracticeRegistrationLink';
 import SocialStrip from '@/components/for-patients/SocialStrip';
 import { CALL_LINE, TEXT_LINE } from '@/lib/contact';
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function RegistrationThankYouPage() {
-  const { thankYou, formId, formUrl } = NEW_PATIENT_REGISTRATION;
+  const { thankYou, formId, formUrl, pediatricsFormUrl, pediatricsFormId } = NEW_PATIENT_REGISTRATION;
   // After the port, call and text share one number: show it once with two buttons.
   const sameLine = TEXT_LINE.tel === CALL_LINE.tel;
 
@@ -99,6 +100,11 @@ export default function RegistrationThankYouPage() {
                     resetCountedFlag
                     showArrow={false}
                   />
+                </div>
+              )}
+              {pediatricsFormUrl && pediatricsFormId && (
+                <div style={{ marginBottom: 10 }}>
+                  <CrossPracticeRegistrationLink href={pediatricsFormUrl} formId={pediatricsFormId} label={thankYou.childLabel} />
                 </div>
               )}
               <Link

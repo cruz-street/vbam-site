@@ -298,6 +298,8 @@ collections:
               - { label: Button label (used in all 4 CTA placements), name: buttonLabel, widget: string }
               - { label: Yosi registration link (opens in a new tab; do not add tracking parameters), name: formUrl, widget: string, required: false }
               - { label: Registration form ID (sent in analytics events, e.g. yosi-365503; no patient data), name: formId, widget: string, required: false }
+              - { label: Vero Beach Pediatrics Yosi registration link (thank-you page child link; opens in a new tab), name: pediatricsFormUrl, widget: string, required: false }
+              - { label: Vero Beach Pediatrics form ID (sent in analytics events, e.g. yosi-365504), name: pediatricsFormId, widget: string, required: false }
               - label: Page Hero
                 name: hero
                 widget: object
@@ -325,6 +327,7 @@ collections:
                   - { label: Next-steps heading, name: nextHeading, widget: string }
                   - { label: Next-steps body, name: nextBody, widget: text }
                   - { label: Register-another button label, name: registerAnotherLabel, widget: string }
+                  - { label: Child link label (links to Vero Beach Pediatrics registration), name: childLabel, widget: string }
                   - { label: Back link label, name: backLabel, widget: string }
               - label: Fallback (shown if registration link is blank)
                 name: fallback

@@ -128,6 +128,8 @@
     "buttonLabel": "Start New Patient Registration",
     "formUrl": "https://webapp.yosicare.com/?pid=365503",
     "formId": "yosi-365503",
+    "pediatricsFormUrl": "https://webapp.yosicare.com/?pid=365504",
+    "pediatricsFormId": "yosi-365504",
     "hero": {
       "eyebrow": "New Patient Registration",
       "heading": "Get started in",
@@ -149,6 +151,7 @@
       "nextHeading": "Questions in the meantime?",
       "nextBody": "Call or text us and we will help.",
       "registerAnotherLabel": "Register another person",
+      "childLabel": "Need to register a child in your family? Vero Beach Pediatrics",
       "backLabel": "Back to the home page"
     },
     "fallback": {
