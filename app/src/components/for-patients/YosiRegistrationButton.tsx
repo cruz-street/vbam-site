@@ -21,7 +21,7 @@ export default function YosiRegistrationButton({ href, formId, label }: Props) {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'registration_start', practice: 'vbam', form_id: formId });
       }}
-      className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center gap-2 rounded-full"
+      className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center justify-center gap-2 rounded-full min-h-[48px]"
       style={{ fontSize: 14, padding: '14px 28px' }}
     >
       {label} →

@@ -39,7 +39,7 @@ export default function SocialStrip() {
                   className="block overflow-hidden rounded-lg border border-vbam-atlantic/[.08] hover:shadow-md transition-shadow"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt="" width={720} height={720} loading="lazy" className="w-full h-auto block" />
+                  <img src={img.src} alt="" width={480} height={480} loading="lazy" className="w-full h-auto block" />
                 </a>
               </li>
             ))}

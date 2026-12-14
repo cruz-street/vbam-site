@@ -36,14 +36,14 @@ export default function NewPatientRegistrationPage() {
         subhead={hero.subhead}
       />
 
-      <section className="bg-vbam-foam" style={{ padding: 'clamp(40px, 6vw, 80px) 0' }}>
+      <section className="bg-vbam-foam" style={{ padding: 'clamp(16px, 3vw, 40px) 0 clamp(40px, 6vw, 80px)' }}>
         <div className="max-w-[860px] mx-auto px-5 sm:px-8 md:px-12">
 
           {panelStatus && (
             <ScrollReveal>
               <div
                 className="flex items-center gap-3 border-l-2 border-vbam-sea-glass"
-                style={{ background: 'rgba(95,179,192,0.08)', padding: '14px 18px', borderRadius: '0 8px 8px 0', marginBottom: 20 }}
+                style={{ background: 'rgba(95,179,192,0.08)', padding: '12px 18px', borderRadius: '0 8px 8px 0', marginBottom: 12 }}
               >
                 <svg
                   aria-hidden="true"
@@ -62,7 +62,7 @@ export default function NewPatientRegistrationPage() {
           <ScrollReveal>
             <div
               className="flex items-start gap-3 border-l-2 border-vbam-coral"
-              style={{ background: 'rgba(238,119,82,0.06)', padding: '14px 18px', borderRadius: '0 8px 8px 0', marginBottom: 36 }}
+              style={{ background: 'rgba(238,119,82,0.06)', padding: '12px 18px', borderRadius: '0 8px 8px 0', marginBottom: 20 }}
             >
               <svg
                 aria-hidden="true"
@@ -84,7 +84,7 @@ export default function NewPatientRegistrationPage() {
               style={{ borderRadius: 12, padding: 4, border: '1px solid rgba(10,61,74,.08)', boxShadow: '0 1px 2px rgba(10,61,74,.04)' }}
             >
               {formReady ? (
-                <div className="text-center" style={{ padding: 'clamp(36px, 6vw, 64px) 24px' }}>
+                <div className="text-center" style={{ padding: 'clamp(22px, 4vw, 44px) 24px' }}>
                   <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={{ fontSize: 26, lineHeight: 1.2, marginBottom: 14 }}>
                     {button.heading}
                   </h2>

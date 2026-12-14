@@ -45,6 +45,13 @@ export default function RegistrationThankYouPage() {
               className="bg-white text-center"
               style={{ borderRadius: 12, padding: 'clamp(28px, 5vw, 48px) 24px', border: '1px solid rgba(10,61,74,.08)', boxShadow: '0 1px 2px rgba(10,61,74,.04)' }}
             >
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center justify-center rounded-full bg-vbam-sea-glass/20 text-vbam-inlet"
+                style={{ width: 52, height: 52, marginBottom: 18 }}
+              >
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
               <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={{ fontSize: 26, lineHeight: 1.2, marginBottom: 14 }}>
                 {thankYou.nextHeading}
               </h2>
@@ -82,8 +89,8 @@ export default function RegistrationThankYouPage() {
               )}
               <Link
                 href="/"
-                className="font-archivo font-[600] text-vbam-coral hover:text-vbam-inlet transition-colors"
-                style={{ fontSize: 13, letterSpacing: '0.02em' }}
+                className="font-archivo font-[600] text-vbam-inlet underline underline-offset-4 hover:text-vbam-atlantic transition-colors inline-block py-3"
+                style={{ fontSize: 14, letterSpacing: '0.02em' }}
               >
                 {thankYou.backLabel} →
               </Link>

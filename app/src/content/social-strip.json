@@ -9,8 +9,8 @@
   },
   "images": [
     { "src": "/images/social/meet-dr-stewart.png", "alt": "Meet Dr. Patricia Stewart, internal medicine and women's health, one doctor for the long run.", "platform": "facebook" },
+    { "src": "/images/social/unhurried-care.png", "alt": "Good care shouldn't feel rushed. Everyone at Vero Beach Adult Medicine takes the time to listen.", "platform": "facebook" },
     { "src": "/images/social/annual-physical.png", "alt": "Haven't had a physical in years? Start here.", "platform": "facebook" },
-    { "src": "/images/social/mammograms-at-40.png", "alt": "Breast Cancer Awareness Month: mammograms at 40, what changed.", "platform": "facebook" },
-    { "src": "/images/social/unhurried-care.png", "alt": "Good care shouldn't feel rushed. Everyone at Vero Beach Adult Medicine takes the time to listen.", "platform": "facebook" }
+    { "src": "/images/social/mammograms-at-40.png", "alt": "Breast Cancer Awareness Month: mammograms at 40, what changed.", "platform": "facebook" }
   ]
 }
