@@ -27,7 +27,7 @@
     "steps": [
       {
         "title": "Before your visit",
-        "body": "Complete registration, history, and insurance on your own device — usually a few minutes the night before. Copays are handled up front so check-in at the front desk is quick."
+        "body": "Complete registration, history, and insurance on your own device — ideally the night before. Copays are handled up front so check-in at the front desk is quick."
       },
       {
         "title": "In the room",
@@ -132,9 +132,9 @@
     "pediatricsFormId": "yosi-365504",
     "hero": {
       "eyebrow": "New Patient Registration",
-      "heading": "Get started in",
-      "headingItalic": "a few minutes.",
-      "subhead": "Complete your registration online before your first visit. It takes a few minutes and opens in a new tab."
+      "heading": "Get started",
+      "headingItalic": "online.",
+      "subhead": "Complete your registration online before your first visit. It opens in a new tab."
     },
     "panelStatus": "Registration is open. We'll close the panel when it's full — register now to hold your spot.",
     "reassurance": "Your registration opens on a secure page run by our online scheduling and intake partner, Yosi. When you finish, you will come back to our site.",

@@ -9,7 +9,7 @@ import { buildBreadcrumbJsonLd } from '@/lib/breadcrumb-schema';
 
 export const metadata: Metadata = {
   title: 'New Patient Registration Open',
-  description: "Register online in a few minutes to hold your spot with Vero Beach's adult primary care practice. Takes a few minutes, panel now open.",
+  description: "Register online to hold your spot with Vero Beach's adult primary care practice. Panel now open.",
   alternates: { canonical: 'https://verobeachadultmedicine.com/for-patients/new-patient-registration/' },
 };
 
