@@ -324,6 +324,7 @@ collections:
                   - { label: Subhead, name: subhead, widget: text }
                   - { label: Next-steps heading, name: nextHeading, widget: string }
                   - { label: Next-steps body, name: nextBody, widget: text }
+                  - { label: Register-another button label, name: registerAnotherLabel, widget: string }
                   - { label: Back link label, name: backLabel, widget: string }
               - label: Fallback (shown if registration link is blank)
                 name: fallback

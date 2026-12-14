@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-
-const SESSION_KEY = 'vbam_registration_submit_counted';
+import { REGISTRATION_COUNTED_KEY as SESSION_KEY } from '@/lib/registration';
 
 /**
  * Counts one completed registration when the patient lands here after Yosi's

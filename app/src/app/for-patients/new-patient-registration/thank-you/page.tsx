@@ -4,6 +4,7 @@ import PageHero from '@/components/shared/PageHero';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import RegistrationThankYouTracking from '@/components/for-patients/RegistrationThankYouTracking';
 import { NEW_PATIENT_REGISTRATION } from '@/content/for-patients';
+import YosiRegistrationButton from '@/components/for-patients/YosiRegistrationButton';
 import SocialStrip from '@/components/for-patients/SocialStrip';
 import { CALL_LINE, TEXT_LINE } from '@/lib/contact';
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function RegistrationThankYouPage() {
-  const { thankYou, formId } = NEW_PATIENT_REGISTRATION;
+  const { thankYou, formId, formUrl } = NEW_PATIENT_REGISTRATION;
   // After the port, call and text share one number: show it once with two buttons.
   const sameLine = TEXT_LINE.tel === CALL_LINE.tel;
 
@@ -86,6 +87,19 @@ export default function RegistrationThankYouPage() {
                 <p className="font-fraunces font-[500] text-vbam-atlantic" style={{ fontSize: 18, marginBottom: 22 }}>
                   Call <a href={`tel:${CALL_LINE.tel}`}>{CALL_LINE.display}</a> or text <a href={`sms:${TEXT_LINE.tel}`}>{TEXT_LINE.display}</a>
                 </p>
+              )}
+              {formUrl && (
+                <div style={{ marginBottom: 14 }}>
+                  <YosiRegistrationButton
+                    href={formUrl}
+                    formId={formId}
+                    label={thankYou.registerAnotherLabel}
+                    linkLocation="thank_you_register_another"
+                    variant="secondary"
+                    resetCountedFlag
+                    showArrow={false}
+                  />
+                </div>
               )}
               <Link
                 href="/"

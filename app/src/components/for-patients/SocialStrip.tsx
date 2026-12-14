@@ -28,7 +28,7 @@ export default function SocialStrip() {
         </ScrollReveal>
 
         <ScrollReveal delay={80}>
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" style={{ marginBottom: 24 }}>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 max-w-[300px] sm:max-w-none mx-auto" style={{ marginBottom: 24 }}>
             {images.map((img) => (
               <li key={img.src}>
                 <a
@@ -36,10 +36,10 @@ export default function SocialStrip() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${img.alt} (opens our ${img.platform === 'instagram' ? 'Instagram' : 'Facebook'} page in a new tab)`}
-                  className="block overflow-hidden rounded-lg border border-vbam-atlantic/[.08] hover:shadow-md transition-shadow"
+                  className="block aspect-[4/5] overflow-hidden rounded-lg border border-vbam-atlantic/[.08] hover:shadow-lg hover:border-vbam-atlantic/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vbam-inlet transition-shadow"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt="" width={480} height={480} loading="lazy" className="w-full h-auto block" />
+                  <img src={img.src} alt="" width={720} height={900} loading="lazy" className="w-full h-full object-cover block" />
                 </a>
               </li>
             ))}

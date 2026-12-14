@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-14 — Thank-you strip: evergreen 4:5 image-only cards; "Register another person"
+
+**Decision:** The social strip shows 3 image-only 4:5 cards (Meet Dr. Stewart, a patient testimonial with no name or photo, Annual Physical), each linking to the practice's Facebook page, with the small Facebook and Instagram links kept in the header row. Seasonal graphics (Mammograms at 40) and graphics with a phone number baked in are left out. The two square carousel slides are shown whole, padded to 4:5 with the brand Foam colour rather than cropped. The thank-you card gains a secondary "Register another person" button (adults of any household can register another adult) that reuses the Yosi link, fires `registration_start` with `link_location: 'thank_you_register_another'`, and clears the sessionStorage "counted" flag.
+
+**Why:** Evergreen content does not go stale on a page that stays live. Showing the full approved graphic avoids cutting text. Clearing the flag lets a second completed registration in the same session count.
+
+**Caveats:** The link opens in a new tab with `noopener`, and a new tab starts with empty sessionStorage, so the redirect back to the thank-you page in that tab counts regardless; the clear only matters if the patient comes back in the original tab. The testimonial graphic says "23 reviews and counting" and will date. The two carousel slides still show their slide-position dots.
+
 ---
 
 ## 2026-12-14 — Thank-you page: one-number contact buttons and a static social strip
