@@ -34,7 +34,13 @@ export default function NewPatientRegistrationPage() {
         heading={hero.heading}
         headingItalic={hero.headingItalic}
         subhead={hero.subhead}
-      />
+      >
+        {formReady && (
+          <div style={{ marginTop: 28 }}>
+            <YosiRegistrationButton href={formUrl} formId={formId} label={button.label} linkLocation="hero" />
+          </div>
+        )}
+      </PageHero>
 
       <section className="bg-vbam-foam" style={{ padding: 'clamp(16px, 3vw, 40px) 0 clamp(40px, 6vw, 80px)' }}>
         <div className="max-w-[860px] mx-auto px-5 sm:px-8 md:px-12">

@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- **Registration page hero button; face photo on the team card (2026-12-14; NOT live until merged).** `/for-patients/new-patient-registration/` now shows the same "Start new patient registration" button (same Yosi link, `registration_start` with `link_location: 'hero'`) directly under the hero subtext, above the fold; the card button stays as the repeat. The thank-you strip's team card now uses slide 2 of the Meet Dr. Stewart carousel (full portrait, no phone number), padded to 4:5 with Foam.
+
 - **Thank-you page: child link to Vero Beach Pediatrics (2026-12-14; NOT live until merged).** Small text link under "Register another person": "Need to register a child in your family? Vero Beach Pediatrics", opening `https://webapp.yosicare.com/?pid=365504` in a new tab. Click clears the `vbam_registration_submit_counted` flag and pushes `registration_start` `{practice:'vbp', form_id:'yosi-365504', link_location:'thank_you_cross_practice'}`. URL, form id (`pediatricsFormUrl`, `pediatricsFormId`) and label (`thankYou.childLabel`) are Decap-editable in `for-patients.json`. Atlantic/Inlet tokens only (Inlet on white is 6.09:1).
 
 - **Thank-you page: evergreen 4:5 social strip and "Register another person" (2026-12-14; NOT live until merged).** Strip is now 3 image-only 4:5 cards (team, review, education) linking to the practice's Facebook page; seasonal Mammograms at 40 and the phone-number Unhurried tile dropped. New secondary "Register another person" button opens the Yosi link, pushes `registration_start` with `link_location: 'thank_you_register_another'`, and clears the `vbam_registration_submit_counted` flag so the next return counts again.
