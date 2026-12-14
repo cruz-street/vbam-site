@@ -2,9 +2,9 @@
 
 Newest entry first.
 
-## 2026-12-14 — Thank-you strip: evergreen 4:5 image-only cards; "Register another person"
+## 2026-12-14 — Thank-you strip: evergreen square image-only cards; "Register another person"
 
-**Decision:** The social strip shows 3 image-only 4:5 cards (Meet Dr. Stewart, a patient testimonial with no name or photo, Annual Physical), each linking to the practice's Facebook page, with the small Facebook and Instagram links kept in the header row. Seasonal graphics (Mammograms at 40) and graphics with a phone number baked in are left out. The two square carousel slides are shown whole, padded to 4:5 with the brand Foam colour rather than cropped. The thank-you card gains a secondary "Register another person" button (adults of any household can register another adult) that reuses the Yosi link, fires `registration_start` with `link_location: 'thank_you_register_another'`, and clears the sessionStorage "counted" flag.
+**Decision:** The social strip shows 3 image-only square (1:1) cards (1:1 for VBAM per Alex; VBP uses 4:5) (Meet Dr. Stewart, a patient testimonial with no name or photo, Annual Physical), each linking to the practice's Facebook page, with the small Facebook and Instagram links kept in the header row. Seasonal graphics (Mammograms at 40) and graphics with a phone number baked in are left out. The two carousel slides are native squares and are shown as-is; the testimonial, only approved at 4:5, is padded to square with the brand Foam colour rather than cropped. The thank-you card gains a secondary "Register another person" button (adults of any household can register another adult) that reuses the Yosi link, fires `registration_start` with `link_location: 'thank_you_register_another'`, and clears the sessionStorage "counted" flag.
 
 **Why:** Evergreen content does not go stale on a page that stays live. Showing the full approved graphic avoids cutting text. Clearing the flag lets a second completed registration in the same session count.
 

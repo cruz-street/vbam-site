@@ -36,10 +36,10 @@ export default function SocialStrip() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${img.alt} (opens our ${img.platform === 'instagram' ? 'Instagram' : 'Facebook'} page in a new tab)`}
-                  className="block aspect-[4/5] overflow-hidden rounded-lg border border-vbam-atlantic/[.08] hover:shadow-lg hover:border-vbam-atlantic/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vbam-inlet transition-shadow"
+                  className="block aspect-square overflow-hidden rounded-lg border border-vbam-atlantic/[.08] hover:shadow-lg hover:border-vbam-atlantic/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vbam-inlet transition-shadow"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt="" width={720} height={900} loading="lazy" className="w-full h-full object-cover block" />
+                  <img src={img.src} alt="" width={720} height={720} loading="lazy" className="w-full h-full object-cover block" />
                 </a>
               </li>
             ))}
