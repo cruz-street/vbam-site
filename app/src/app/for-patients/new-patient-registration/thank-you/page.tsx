@@ -4,7 +4,16 @@ import PageHero from '@/components/shared/PageHero';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import RegistrationThankYouTracking from '@/components/for-patients/RegistrationThankYouTracking';
 import { NEW_PATIENT_REGISTRATION } from '@/content/for-patients';
+import SocialStrip from '@/components/for-patients/SocialStrip';
 import { CALL_LINE, TEXT_LINE } from '@/lib/contact';
+
+const iconProps = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
+const PhoneIcon = () => (
+  <svg {...iconProps}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /></svg>
+);
+const BubbleIcon = () => (
+  <svg {...iconProps}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z" /></svg>
+);
 
 // Post-submission page Yosi redirects to. Not indexed, not in the sitemap, not in nav.
 export const metadata: Metadata = {
@@ -16,6 +25,7 @@ export const metadata: Metadata = {
 
 export default function RegistrationThankYouPage() {
   const { thankYou, formId } = NEW_PATIENT_REGISTRATION;
+  // After the port, call and text share one number: show it once with two buttons.
   const sameLine = TEXT_LINE.tel === CALL_LINE.tel;
 
   return (
@@ -41,25 +51,33 @@ export default function RegistrationThankYouPage() {
               <p className="font-inter font-[300] text-vbam-atlantic/[.78] mx-auto" style={{ fontSize: 15, lineHeight: 1.7, maxWidth: 520, marginBottom: 22 }}>
                 {thankYou.nextBody}
               </p>
-              <div className="flex gap-3 flex-wrap justify-center" style={{ marginBottom: 22 }}>
-                <a
-                  href={`tel:${CALL_LINE.tel}`}
-                  className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center gap-2 rounded-full"
-                  style={{ fontSize: 14, padding: '12px 24px' }}
-                >
-                  Call {CALL_LINE.display}
-                </a>
-                <a
-                  href={`sms:${TEXT_LINE.tel}`}
-                  className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full inline-flex items-center gap-2"
-                  style={{ fontSize: 14, padding: '12px 24px', background: 'rgba(255,255,255,0.6)' }}
-                >
-                  Text {TEXT_LINE.display}
-                </a>
-              </div>
-              {sameLine && (
-                <p className="font-inter font-[300] text-vbam-atlantic/65" style={{ fontSize: 13, marginBottom: 18 }}>
-                  One number for calls and texts.
+              {sameLine ? (
+                <>
+                  <div className="flex gap-3 justify-center" style={{ marginBottom: 14 }}>
+                    <a
+                      href={`tel:${CALL_LINE.tel}`}
+                      aria-label={`Call us at ${CALL_LINE.display}`}
+                      className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center justify-center gap-2 rounded-full min-h-[48px]"
+                      style={{ fontSize: 15, padding: '12px 24px' }}
+                    >
+                      <PhoneIcon /> Call
+                    </a>
+                    <a
+                      href={`sms:${TEXT_LINE.tel}`}
+                      aria-label={`Text us at ${TEXT_LINE.display}`}
+                      className="font-archivo font-[600] text-vbam-atlantic border-2 border-vbam-atlantic hover:bg-vbam-sand transition-colors inline-flex items-center justify-center gap-2 rounded-full min-h-[48px]"
+                      style={{ fontSize: 15, padding: '10px 24px' }}
+                    >
+                      <BubbleIcon /> Text
+                    </a>
+                  </div>
+                  <p className="font-fraunces font-[500] text-vbam-atlantic" style={{ fontSize: 22, marginBottom: 22 }}>
+                    {CALL_LINE.display}
+                  </p>
+                </>
+              ) : (
+                <p className="font-fraunces font-[500] text-vbam-atlantic" style={{ fontSize: 18, marginBottom: 22 }}>
+                  Call <a href={`tel:${CALL_LINE.tel}`}>{CALL_LINE.display}</a> or text <a href={`sms:${TEXT_LINE.tel}`}>{TEXT_LINE.display}</a>
                 </p>
               )}
               <Link
@@ -73,6 +91,8 @@ export default function RegistrationThankYouPage() {
           </ScrollReveal>
         </div>
       </section>
+
+      <SocialStrip />
     </main>
   );
 }

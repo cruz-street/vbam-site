@@ -27,3 +27,9 @@ No new layout. The thank-you page reuses `PageHero` plus the same foam content s
 ## Known limits
 - Cross-site hop: attribution to the Yosi step depends on a GA4 referral exclusion for `webapp.yosicare.com`, set in GA4 admin by Alex or Jesse.
 - Event only verified by build output and code review, not in a live browser against Yosi.
+
+## Round 2 (2026-12-14)
+1. Thank-you contact copy: remove the "keep medical details out of texts" line (texting runs through Yosi's secure messaging, per Alex). Call and text are one number (`CONTACT_PHASE` is post-port), so show Call and Text buttons with icons and print the number once.
+2. Social strip at the bottom of the thank-you page: 4 static self-hosted square images (from approved Final social graphics, no people or patients) under `public/images/social/`, content in `content/social-strip.json`, linking to the practice's own Facebook page, plus Facebook and Instagram links. No embeds, scripts or pixels. Layout added to `docs/screens.html` first.
+3. Sweep for leftover Jotform or old registration wording (results in the round 2 report and decision entry).
+4. Report only: `SocialFeedSection` and `FacebookUpdates` third-party behaviour.

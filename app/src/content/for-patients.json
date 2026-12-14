@@ -147,7 +147,7 @@
       "headingItalic": "we have it.",
       "subhead": "Your new patient registration has been submitted. Our care team will contact you to schedule your first visit.",
       "nextHeading": "Questions in the meantime?",
-      "nextBody": "Call or text us and we will help. Please keep medical details out of texts.",
+      "nextBody": "Call or text us and we will help.",
       "backLabel": "Back to the home page"
     },
     "fallback": {

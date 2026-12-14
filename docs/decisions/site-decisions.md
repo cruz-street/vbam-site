@@ -4,6 +4,18 @@ Newest entry first.
 
 ---
 
+## 2026-12-14 — Thank-you page: one-number contact buttons and a static social strip
+
+**Decision:** The thank-you page offers Call and Text icon buttons with the shared number printed once, and no "keep medical details out of texts" line. A "Follow along" strip shows 4 static images served from `public/images/social/` that link to the practice's own Facebook page (plus Facebook and Instagram links). Images and links live in `content/social-strip.json` so they can be rotated.
+
+**Why:** Alex confirmed texting through Yosi's secure messaging is fine, and call and text are one number after the port, so repeating it would be noise. The strip keeps HIPAA-safe rules: static self-hosted images only, no embeds, third-party scripts, pixels or comment feeds, and no hotlinking.
+
+**Alternatives considered:** Reusing `SocialFeedSection` (Meta API fetch, images hotlinked from Meta's CDN, third-party requests). Embedding the Facebook Page plugin (already used on home via `FacebookUpdates`; an iframe to facebook.com, not acceptable here). Linking images to individual post permalinks (not guessed, not available).
+
+**Notes:** The GTM base container loads on every page including the thank-you page, which is needed for the `registration_submit` event. Any pixel tags in GTM would fire there too; check the GTM triggers exclude this page for ad pixels. Image picks are graphics only (no people, no legible patient data).
+
+---
+
 ## 2026-12-14 — New patient registration moves from Jotform to Yosi; thank-you page counts completions
 
 **Decision:** The registration page drops the Jotform iframe and shows a button that opens Yosi's hosted form (`https://webapp.yosicare.com/?pid=365503`) in a new tab. Clicking pushes `registration_start`. Yosi redirects patients to `/for-patients/new-patient-registration/thank-you/` after they submit; that page pushes one `registration_submit` (`practice: 'vbam'`, `form_id: 'yosi-365503'`) per browser session (sessionStorage) and then calls `history.replaceState` to the clean path. Page is noindex, nofollow, absent from the sitemap and nav. Authorised by Jesse Cruz 2026-12-14 at Alex Robbins's request.
