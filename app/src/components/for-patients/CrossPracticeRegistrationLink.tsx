@@ -1,7 +1,5 @@
 'use client';
 
-import { REGISTRATION_COUNTED_KEY } from '@/lib/registration';
-
 interface Props {
   href: string;
   formId: string;
@@ -11,8 +9,9 @@ interface Props {
 /**
  * Low-emphasis text link to Vero Beach Pediatrics' Yosi registration, for a
  * child in the family. Opens in a new tab, counts a registration_start for
- * practice 'vbp' (count only, no patient data) and clears the "already counted"
- * flag so a second completed registration in this session counts again.
+ * practice 'vbp' (count only, no patient data). The new tab has its own
+ * sessionStorage, so a second registration counts there without touching this
+ * tab's flag.
  */
 export default function CrossPracticeRegistrationLink({ href, formId, label }: Props) {
   return (
@@ -21,11 +20,6 @@ export default function CrossPracticeRegistrationLink({ href, formId, label }: P
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => {
-        try {
-          window.sessionStorage.removeItem(REGISTRATION_COUNTED_KEY);
-        } catch {
-          // Storage blocked: nothing to clear.
-        }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'registration_start',

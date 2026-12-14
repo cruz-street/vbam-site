@@ -97,7 +97,6 @@ export default function RegistrationThankYouPage() {
                     label={thankYou.registerAnotherLabel}
                     linkLocation="thank_you_register_another"
                     variant="secondary"
-                    resetCountedFlag
                     showArrow={false}
                   />
                 </div>

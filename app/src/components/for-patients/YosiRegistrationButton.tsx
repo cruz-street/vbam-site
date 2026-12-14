@@ -1,7 +1,5 @@
 'use client';
 
-import { REGISTRATION_COUNTED_KEY } from '@/lib/registration';
-
 interface Props {
   href: string;
   formId: string;
@@ -10,8 +8,6 @@ interface Props {
   linkLocation?: string;
   /** Secondary = outlined pill, same as the Text button. */
   variant?: 'primary' | 'secondary';
-  /** Clear the "already counted" flag so the next return to the thank-you page counts again. */
-  resetCountedFlag?: boolean;
   showArrow?: boolean;
 }
 
@@ -26,7 +22,6 @@ export default function YosiRegistrationButton({
   label,
   linkLocation,
   variant = 'primary',
-  resetCountedFlag = false,
   showArrow = true,
 }: Props) {
   const secondary = variant === 'secondary';
@@ -36,13 +31,6 @@ export default function YosiRegistrationButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => {
-        if (resetCountedFlag) {
-          try {
-            window.sessionStorage.removeItem(REGISTRATION_COUNTED_KEY);
-          } catch {
-            // Storage blocked: nothing to clear.
-          }
-        }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'registration_start',
