@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- **New patient registration moves from Jotform to Yosi (2026-12-14; NOT live until merged).** `/for-patients/new-patient-registration/` no longer embeds Jotform; it shows a "Start new patient registration" button that opens `https://webapp.yosicare.com/?pid=365503` in a new tab and pushes dataLayer `registration_start` `{practice:'vbam', form_id:'yosi-365503'}`. New noindex, nofollow thank-you page `/for-patients/new-patient-registration/thank-you/` (not in sitemap or nav) fires one `registration_submit` with the same shape per browser session and then strips any query string or hash from the address bar; it never reads them. Yosi link, form id, button copy and thank-you copy are Decap-editable in `for-patients.json`. HIPAA-compliant-encryption wording removed from the page. Careers still uses the Jotform embed. Needs: Yosi sets its post-submit redirect to the thank-you URL; GA4 referral exclusion for `webapp.yosicare.com`.
+
 - **"Book online" button + click tracking (2026-12-06).** Yosi booking button (new tab) at the top of the home hero, `/new-patients/` and `/primary-care-doctors-vero-beach/`; URL lives in `BOOK_ONLINE` (`lib/contact.ts`) and also feeds the `/contact/` new-tab link. `BookOnlineTracking` pushes dataLayer `book_online_click` `{page_path, link_url}`. GTM/GA4 key-event setup is a separate step.
 
 - **Pending Jesse merge (2026-12-01):** `/primary-care-doctors-vero-beach/` above-fold call/text/book + insurance line (Humana included), Physician JSON-LD, openingHoursSpecification (Mon-Fri 8-12, 1-5), honest working-parent FAQ (no extended hours, no new-patient time promise); all four answers in FAQPage JSON-LD. Facts confirmed by Jesse.

@@ -126,16 +126,30 @@
   },
   "newPatientRegistration": {
     "buttonLabel": "Start New Patient Registration",
-    "formUrl": "https://form.jotform.com/262025447324048",
-    "formId": "262025447324048",
+    "formUrl": "https://webapp.yosicare.com/?pid=365503",
+    "formId": "yosi-365503",
     "hero": {
       "eyebrow": "New Patient Registration",
       "heading": "Get started in",
       "headingItalic": "a few minutes.",
-      "subhead": "Complete your registration online before your first visit. The form is encrypted and sent securely to our care team."
+      "subhead": "Complete your registration online before your first visit. It takes a few minutes and opens in a new tab."
     },
     "panelStatus": "Registration is open. We'll close the panel when it's full — register now to hold your spot.",
-    "reassurance": "Your information is protected. This form uses HIPAA-compliant encryption and is only accessible to our care team. We never share your data outside of your care.",
+    "reassurance": "Your registration opens on a secure page run by our online scheduling and intake partner, Yosi. When you finish, you will come back to our site.",
+    "button": {
+      "heading": "Register online",
+      "body": "Tap the button to open our registration form in a new tab. When you submit it, you will be brought back here.",
+      "label": "Start new patient registration"
+    },
+    "thankYou": {
+      "eyebrow": "Registration received",
+      "heading": "Thank you,",
+      "headingItalic": "we have it.",
+      "subhead": "Your new patient registration has been submitted. Our care team will contact you to schedule your first visit.",
+      "nextHeading": "Questions in the meantime?",
+      "nextBody": "Call or text us and we will help. Please keep medical details out of texts.",
+      "backLabel": "Back to the home page"
+    },
     "fallback": {
       "heading": "Registration form coming soon.",
       "body": "Our online registration is being finalized. To get started today, please call our office at (772) 569-3212 and we'll send you the new patient paperwork.",

@@ -1,0 +1,30 @@
+'use client';
+
+interface Props {
+  href: string;
+  formId: string;
+  label: string;
+}
+
+/**
+ * Opens Yosi's hosted registration form in a new tab and counts the click as
+ * registration_start (same event name the Jotform embed used). Count only: no
+ * patient data. The href is used exactly as configured; no params appended.
+ */
+export default function YosiRegistrationButton({ href, formId, label }: Props) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'registration_start', practice: 'vbam', form_id: formId });
+      }}
+      className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center gap-2 rounded-full"
+      style={{ fontSize: 14, padding: '14px 28px' }}
+    >
+      {label} →
+    </a>
+  );
+}

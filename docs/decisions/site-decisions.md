@@ -4,6 +4,23 @@ Newest entry first.
 
 ---
 
+## 2026-12-14 — New patient registration moves from Jotform to Yosi; thank-you page counts completions
+
+**Decision:** The registration page drops the Jotform iframe and shows a button that opens Yosi's hosted form (`https://webapp.yosicare.com/?pid=365503`) in a new tab. Clicking pushes `registration_start`. Yosi redirects patients to `/for-patients/new-patient-registration/thank-you/` after they submit; that page pushes one `registration_submit` (`practice: 'vbam'`, `form_id: 'yosi-365503'`) per browser session (sessionStorage) and then calls `history.replaceState` to the clean path. Page is noindex, nofollow, absent from the sitemap and nav. Authorised by Jesse Cruz 2026-12-14 at Alex Robbins's request.
+
+**Why:** Yosi's web form cannot be iframed, so a link is the only option. Reusing the Jotform event names and `form_id` pattern keeps existing GA4 and Ads conversions working. The thank-you page never reads `location.search` or `location.hash` because Yosi may append parameters we cannot see, and stripping the URL keeps them out of GA4 `page_location`. Count only: no names, values or PHI.
+
+**Alternatives considered:** Keeping Jotform alongside Yosi (two intake systems, split counts). Embedding Yosi's scheduling widget as on `/contact/` (a different Yosi product, not the registration form). Counting on button click only (counts starts, not completions). Appending UTMs to the Yosi link (rejected: Yosi's handling of unknown parameters is unverified).
+
+**Consequences and open items:**
+- Counting depends on Yosi's redirect being configured to the thank-you URL. A patient who closes the tab before the redirect is not counted. Not tested against live Yosi.
+- Attribution across the Yosi hop (ad click to completed registration) depends on a GA4 referral exclusion for `webapp.yosicare.com`, set in GA4 admin (Alex or Jesse). Without it a returning patient can start a new session attributed to Yosi as a referral. `click-attribution.ts` still captures UTMs site-wide but nothing forwards them into Yosi, so Yosi's own records carry no UTM data.
+- `registration_submit` fired by Jotform previously carried `form_id: 262025447324048`; Yosi uses `yosi-365503`. Reports that filter on the old id need updating.
+- Reassurance copy no longer claims HIPAA-compliant encryption: no Yosi security claim has been sourced.
+- Careers keeps its Jotform embed (`CareersRoles`, `careers.json`).
+
+---
+
 ## 2026-10-09 — Replace the Klara link with a plain "Text or call us" pop-up
 
 **Decision:** Remove the link to Klara's hosted widget. The floating button opens a native `<dialog>` with the text line, the call line, hours and a no-medical-details notice. Text and call numbers live in one file (`lib/contact.ts`) with a `pre-port` / `post-port` setting.
