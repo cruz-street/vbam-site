@@ -98,11 +98,15 @@ export default function HomePage() {
       <FlowSection />
       <ServicesSection />
       <VbpSection />
-      <ReviewsSection />
-      <PriviaSection />
-      <VideosSection />
-      <SocialFeedSection />
-      <FacebookUpdates />
+      {/* Below the fold: the browser skips laying out and painting these until
+          they are near the screen. Content stays in the page for search engines. */}
+      <div className="below-fold">
+        <ReviewsSection />
+        <PriviaSection />
+        <VideosSection />
+        <SocialFeedSection />
+        <FacebookUpdates />
+      </div>
       <CtaStrip />
     </main>
   );

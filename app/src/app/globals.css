@@ -126,3 +126,7 @@
 }
 .btn-register-cta:hover { filter: brightness(0.96); transform: translateY(-1px); }
 .btn-register-cta:focus-visible { outline: 3px solid var(--color-vbam-atlantic); outline-offset: 3px; }
+
+/* Below-the-fold home sections: skip rendering work until near the viewport.
+   auto + a size hint keeps the scrollbar stable. */
+.below-fold { content-visibility: auto; contain-intrinsic-size: auto 3200px; }

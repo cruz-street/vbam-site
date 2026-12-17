@@ -1,5 +1,5 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import { VIDEOS_SECTION } from '@/content/home';
 import { VIDEOS } from '@/content/videos';
@@ -16,15 +16,37 @@ declare module 'react' {
 }
 
 export default function VideosSection() {
+  // Load the video player script and styles only when the section is about to
+  // scroll into view, not on first paint. The headings and text stay in the HTML.
+  const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    void import('lite-youtube-embed');
-    void import('lite-youtube-embed/src/lite-yt-embed.css');
+    const el = sectionRef.current;
+    if (!el) return;
+    const load = () => {
+      void import('lite-youtube-embed');
+      void import('lite-youtube-embed/src/lite-yt-embed.css');
+    };
+    if (typeof IntersectionObserver === 'undefined') {
+      load();
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          load();
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
   if (VIDEOS.length === 0) return null;
 
   return (
-    <section className="bg-vbam-sand" id="videos" style={{ padding: 'clamp(48px, 8vw, 112px) 0' }}>
+    <section ref={sectionRef} className="bg-vbam-sand" id="videos" style={{ padding: 'clamp(48px, 8vw, 112px) 0' }}>
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12">
 
         <ScrollReveal animation="left" as="div" className="text-center">

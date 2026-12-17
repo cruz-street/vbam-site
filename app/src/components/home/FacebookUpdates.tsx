@@ -1,5 +1,6 @@
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import { FACEBOOK_UPDATES } from '@/content/home';
+import LazyIframe from '@/components/shared/LazyIframe';
 
 export default function FacebookUpdates() {
   const { pageUrl, eyebrow, heading, headingItalic, body } = FACEBOOK_UPDATES;
@@ -35,11 +36,11 @@ export default function FacebookUpdates() {
 
           <ScrollReveal delay={80} as="div" className="md:col-span-3 w-full">
             <div className="bg-white rounded-lg overflow-hidden border border-vbam-atlantic/[.10]" style={{ minHeight: 200 }}>
-              <iframe
+              <LazyIframe
                 src={src}
                 title="Vero Beach Adult Medicine — Latest from Facebook"
                 width="500"
-                height="520"
+                height={520}
                 style={{ border: 'none', overflow: 'hidden', display: 'block', maxWidth: '100%', width: '100%' }}
                 scrolling="no"
                 allow="encrypted-media"
