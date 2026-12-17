@@ -126,15 +126,17 @@ export default function JotformEmbed({
     return () => window.removeEventListener('message', handleMessage);
   }, [formId, gaEventName]);
 
-  // registration_start: Jotform does not post focus/start messages to the
-  // parent, so use the browser's own signal. When the user first clicks or
-  // tabs into the cross-origin iframe, the parent window blurs and
-  // document.activeElement becomes that iframe. Fires once, no form data.
+  // registration_start: fires once per page view, the first time the person
+  // interacts with the form. Three signals, whichever comes first:
+  //  1. the iframe takes focus (window blur, works on desktop and Android),
+  //  2. a one-second check of document.activeElement (covers iOS Safari, where a
+  //     tap into a cross-origin iframe often does not fire blur),
+  //  3. Jotform's own "scrollIntoView" message, which it posts when the person
+  //     moves to the next page of the form.
+  // Same event name as before so reports stay continuous. Sends no form data.
   useEffect(() => {
-    function handleBlur() {
+    function fireStart() {
       if (startedRef.current) return;
-      const active = document.activeElement;
-      if (!active || active.id !== iframeId) return;
       startedRef.current = true;
       window.dataLayer?.push({
         event: startEventName,
@@ -142,8 +144,40 @@ export default function JotformEmbed({
         form_id: formId,
       });
     }
+    function iframeFocused() {
+      const active = document.activeElement;
+      return !!active && active.id === iframeId;
+    }
+    function handleBlur() {
+      if (iframeFocused()) fireStart();
+    }
+    function handleMessage(event: MessageEvent) {
+      if (!JOTFORM_ORIGINS.includes(event.origin)) return;
+      let data: unknown = event.data;
+      if (typeof data === 'string' && data.startsWith('{')) {
+        try {
+          data = JSON.parse(data);
+        } catch {
+          return;
+        }
+      }
+      if (typeof data === 'string' && data.startsWith('scrollIntoView')) fireStart();
+      else if (data && typeof data === 'object' && (data as { action?: string }).action === 'scrollIntoView') fireStart();
+    }
+    const poll = window.setInterval(() => {
+      if (startedRef.current) {
+        window.clearInterval(poll);
+      } else if (iframeFocused()) {
+        fireStart();
+      }
+    }, 1000);
     window.addEventListener('blur', handleBlur);
-    return () => window.removeEventListener('blur', handleBlur);
+    window.addEventListener('message', handleMessage);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener('blur', handleBlur);
+      window.removeEventListener('message', handleMessage);
+    };
   }, [iframeId, formId, startEventName]);
 
   return (
