@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Follow along",
+  "heading": "A little more of",
+  "headingItalic": "who we are.",
+  "subtext": "Health tips and news from the practice, on our own pages.",
+  "pages": {
+    "facebook": "https://www.facebook.com/verobeachadultmedicine",
+    "instagram": "https://www.instagram.com/verobeachadultmedicine/"
+  },
+  "images": [
+    {
+      "src": "/images/social/meet-dr-stewart.jpg",
+      "alt": "Portrait of Dr. Patricia Stewart smiling. Why it matters: a different doctor every visit means starting over, every time.",
+      "platform": "facebook"
+    },
+    {
+      "src": "/images/social/review-spotlight.png",
+      "alt": "Five-star patient testimonial: every single staff member from start to finish was phenomenal. Dr. Stewart is exceptional, kind, understanding, patient and knowledgeable.",
+      "platform": "facebook"
+    },
+    {
+      "src": "/images/social/annual-physical.png",
+      "alt": "Haven't had a physical in years? Start here.",
+      "platform": "facebook"
+    }
+  ]
+}
