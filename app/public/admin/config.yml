@@ -296,10 +296,8 @@ collections:
             widget: object
             fields:
               - { label: Button label (used in all 4 CTA placements), name: buttonLabel, widget: string }
-              - { label: Yosi registration link (opens in a new tab; do not add tracking parameters), name: formUrl, widget: string, required: false }
-              - { label: Registration form ID (sent in analytics events, e.g. yosi-365503; no patient data), name: formId, widget: string, required: false }
-              - { label: Vero Beach Pediatrics Yosi registration link (thank-you page child link; opens in a new tab), name: pediatricsFormUrl, widget: string, required: false }
-              - { label: Vero Beach Pediatrics form ID (sent in analytics events, e.g. yosi-365504), name: pediatricsFormId, widget: string, required: false }
+              - { label: Jotform hosted URL (paste from Jotform Publish → Direct Link), name: formUrl, widget: string, required: false }
+              - { label: Jotform form ID (the numeric ID from the form URL), name: formId, widget: string, required: false }
               - label: Page Hero
                 name: hero
                 widget: object
@@ -308,28 +306,8 @@ collections:
                   - { label: Heading, name: heading, widget: string }
                   - { label: Heading — italic part, name: headingItalic, widget: string }
                   - { label: Subhead, name: subhead, widget: text }
-              - { label: Reassurance line (shown above the registration button), name: reassurance, widget: text }
-              - label: Registration button card
-                name: button
-                widget: object
-                fields:
-                  - { label: Heading, name: heading, widget: string }
-                  - { label: Body, name: body, widget: text }
-                  - { label: Button label, name: label, widget: string }
-              - label: Thank-you page (/for-patients/new-patient-registration/thank-you/)
-                name: thankYou
-                widget: object
-                fields:
-                  - { label: Eyebrow, name: eyebrow, widget: string }
-                  - { label: Heading, name: heading, widget: string }
-                  - { label: Heading — italic part, name: headingItalic, widget: string }
-                  - { label: Subhead, name: subhead, widget: text }
-                  - { label: Next-steps heading, name: nextHeading, widget: string }
-                  - { label: Next-steps body, name: nextBody, widget: text }
-                  - { label: Register-another button label, name: registerAnotherLabel, widget: string }
-                  - { label: Child link label (links to Vero Beach Pediatrics registration), name: childLabel, widget: string }
-                  - { label: Back link label, name: backLabel, widget: string }
-              - label: Fallback (shown if registration link is blank)
+              - { label: HIPAA reassurance line (shown above form), name: reassurance, widget: text }
+              - label: Fallback (shown if form URL is blank)
                 name: fallback
                 widget: object
                 fields:
