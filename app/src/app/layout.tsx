@@ -97,9 +97,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* Captures gclid, utm_source, and other click params from the URL
-            into localStorage on every landing page, so the new-patient
-            registration form (a separate page, and a cross-origin iframe)
-            can still see them later. */}
+            into localStorage on every landing page. (They are no longer
+            forwarded into registration, which is Yosi's hosted form; the
+            careers Jotform embed still uses them.) */}
         <ClickAttribution />
         <ContactCardTracking />
         <BookOnlineTracking />
