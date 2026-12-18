@@ -34,55 +34,11 @@ export default function NewPatientRegistrationPage() {
         heading={hero.heading}
         headingItalic={hero.headingItalic}
         subhead={hero.subhead}
-      >
-        {formReady && (
-          <div style={{ marginTop: 28 }}>
-            <YosiRegistrationButton href={formUrl} formId={formId} label={button.label} linkLocation="hero" />
-          </div>
-        )}
-      </PageHero>
+        compact
+      />
 
-      <section className="bg-vbam-foam" style={{ padding: 'clamp(16px, 3vw, 40px) 0 clamp(40px, 6vw, 80px)' }}>
+      <section className="bg-vbam-foam" style={{ padding: 'clamp(16px, 3vw, 48px) 0 clamp(40px, 6vw, 80px)' }}>
         <div className="max-w-[860px] mx-auto px-5 sm:px-8 md:px-12">
-
-          {panelStatus && (
-            <ScrollReveal>
-              <div
-                className="flex items-center gap-3 border-l-2 border-vbam-sea-glass"
-                style={{ background: 'rgba(95,179,192,0.08)', padding: '12px 18px', borderRadius: '0 8px 8px 0', marginBottom: 12 }}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                  className="text-vbam-inlet flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <p className="font-archivo font-[600] text-vbam-inlet" style={{ fontSize: 14, lineHeight: 1.5 }}>
-                  {panelStatus}
-                </p>
-              </div>
-            </ScrollReveal>
-          )}
-
-          <ScrollReveal>
-            <div
-              className="flex items-start gap-3 border-l-2 border-vbam-coral"
-              style={{ background: 'rgba(238,119,82,0.06)', padding: '12px 18px', borderRadius: '0 8px 8px 0', marginBottom: 20 }}
-            >
-              <svg
-                aria-hidden="true"
-                width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
-                className="text-vbam-coral flex-shrink-0 mt-0.5"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <p className="font-inter font-[300] text-vbam-atlantic/[.82]" style={{ fontSize: 14, lineHeight: 1.6 }}>
-                {reassurance}
-              </p>
-            </div>
-          </ScrollReveal>
 
           <ScrollReveal delay={80}>
             <div
@@ -118,6 +74,47 @@ export default function NewPatientRegistrationPage() {
               )}
             </div>
           </ScrollReveal>
+
+          <div style={{ marginTop: 28 }} />
+          {panelStatus && (
+            <ScrollReveal>
+              <div
+                className="flex items-center gap-3 border-l-2 border-vbam-sea-glass"
+                style={{ background: 'rgba(95,179,192,0.08)', padding: '14px 18px', borderRadius: '0 8px 8px 0', marginBottom: 20 }}
+              >
+                <svg
+                  aria-hidden="true"
+                  width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                  className="text-vbam-inlet flex-shrink-0"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <p className="font-archivo font-[600] text-vbam-inlet" style={{ fontSize: 14, lineHeight: 1.5 }}>
+                  {panelStatus}
+                </p>
+              </div>
+            </ScrollReveal>
+          )}
+
+          <ScrollReveal>
+            <div
+              className="flex items-start gap-3 border-l-2 border-vbam-coral"
+              style={{ background: 'rgba(238,119,82,0.06)', padding: '14px 18px', borderRadius: '0 8px 8px 0', marginBottom: 0 }}
+            >
+              <svg
+                aria-hidden="true"
+                width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
+                className="text-vbam-coral flex-shrink-0 mt-0.5"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <p className="font-inter font-[300] text-vbam-atlantic/[.82]" style={{ fontSize: 14, lineHeight: 1.6 }}>
+                {reassurance}
+              </p>
+            </div>
+          </ScrollReveal>
+
 
           {pdfFallback && (
             <ScrollReveal delay={140}>
