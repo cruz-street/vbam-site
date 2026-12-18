@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { HERO } from '@/content/home';
 import LinkPhrase from '@/components/shared/LinkPhrase';
+import QuickActionBar from '@/components/shared/QuickActionBar';
 import { DOCTORS } from '@/content/doctors';
 import { BOOK_ONLINE } from '@/lib/contact';
 
@@ -62,6 +63,7 @@ export default function HeroSection() {
         // so the face lands as the eye settles below the wordmark.
         .add(portraitRef.current!, { translateY: ['28px', '0px'], scale: [0.94, 1], opacity: [0, 1], duration: 950 }, 880)
         .add(ledeRef.current!,  { translateY: ['14px', '0px'],  opacity: [0, 1], duration: 650 }, 1080)
+        .add(`#hero-quick .hero-q`, { translateY: ['12px', '0px'], opacity: [0, 1], delay: stagger(100), duration: 600 }, 1000)
         .add(`#hero-ctas .hero-btn`, { translateY: ['12px', '0px'], opacity: [0, 1], delay: stagger(120), duration: 600 }, 1260);
 
       // ── Wave underline draws in after "Adult Medicine" ────────
@@ -229,6 +231,11 @@ export default function HeroSection() {
         >
           {HERO.tagline}
         </p>
+
+        {/* Phones only: Register / Call / Text inside the first screen. Desktop keeps the header button and the hero buttons below. */}
+        <div id="hero-quick" className="md:hidden mx-auto" style={{ maxWidth: 360 }}>
+          <QuickActionBar compact />
+        </div>
 
         {/* Shoreline — full-width horizon line; sits in the gap below the tagline
             so it never crosses the text, regardless of content above it. */}
