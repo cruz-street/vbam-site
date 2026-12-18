@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/shared/PageHero';
 import ScrollReveal from '@/components/shared/ScrollReveal';
-import YosiRegistrationButton from '@/components/for-patients/YosiRegistrationButton';
+import JotformEmbed from '@/components/for-patients/JotformEmbed';
 import JsonLd from '@/components/shared/JsonLd';
 import { NEW_PATIENT_REGISTRATION } from '@/content/for-patients';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumb-schema';
 
 export const metadata: Metadata = {
   title: 'New Patient Registration Open',
-  description: "Register online to hold your spot with Vero Beach's adult primary care practice. Panel now open.",
+  description: "Register online in a few minutes to hold your spot with Vero Beach's adult primary care practice. Secure, HIPAA-compliant intake — panel now open.",
   alternates: { canonical: 'https://verobeachadultmedicine.com/for-patients/new-patient-registration/' },
 };
 
@@ -20,7 +20,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 ]);
 
 export default function NewPatientRegistrationPage() {
-  const { hero, panelStatus, reassurance, button, formUrl, formId, fallback, pdfFallback, priviaForms } = NEW_PATIENT_REGISTRATION;
+  const { hero, panelStatus, reassurance, formUrl, formId, fallback, pdfFallback, priviaForms } = NEW_PATIENT_REGISTRATION;
   const formReady = formUrl && formId;
   const pdfMailto = pdfFallback
     ? `mailto:${pdfFallback.emailTo}?subject=${encodeURIComponent(pdfFallback.emailSubject)}`
@@ -46,15 +46,7 @@ export default function NewPatientRegistrationPage() {
               style={{ borderRadius: 12, padding: 4, border: '1px solid rgba(10,61,74,.08)', boxShadow: '0 1px 2px rgba(10,61,74,.04)' }}
             >
               {formReady ? (
-                <div className="text-center" style={{ padding: 'clamp(22px, 4vw, 44px) 24px' }}>
-                  <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={{ fontSize: 26, lineHeight: 1.2, marginBottom: 14 }}>
-                    {button.heading}
-                  </h2>
-                  <p className="font-inter font-[300] text-vbam-atlantic/[.78] mx-auto" style={{ fontSize: 15, lineHeight: 1.7, maxWidth: 520, marginBottom: 22 }}>
-                    {button.body}
-                  </p>
-                  <YosiRegistrationButton href={formUrl} formId={formId} label={button.label} />
-                </div>
+                <JotformEmbed formUrl={formUrl} formId={formId} title="VBAM New Patient Registration" />
               ) : (
                 <div className="text-center" style={{ padding: 'clamp(36px, 6vw, 64px) 24px' }}>
                   <h2 className="font-fraunces font-[400] text-vbam-atlantic" style={{ fontSize: 26, lineHeight: 1.2, marginBottom: 14 }}>
