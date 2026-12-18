@@ -161,7 +161,7 @@ function removeItem(key: string): void {
   }
 }
 
-// Device/browser context for the careers (Jotform) submission. Unlike the click params
+// Device/browser context for the Jotform submission. Unlike the click params
 // above, this isn't captured on the landing page and persisted — it's read
 // fresh from navigator.userAgent right when the form src is resolved, so it
 // always reflects the device actually submitting, not whatever device first
