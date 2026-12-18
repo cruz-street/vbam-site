@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/shared/PageHero';
 import BookOnlineButton from '@/components/shared/BookOnlineButton';
+import QuickActionBar from '@/components/shared/QuickActionBar';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import JsonLd from '@/components/shared/JsonLd';
 import FaqAccordion from '@/components/for-patients/FaqAccordion';
@@ -123,17 +124,9 @@ export default function PrimaryCarePage() {
         subhead={PRIMARY_CARE_HERO.subhead}
       >
         <ScrollReveal delay={180}>
-          <div className="flex gap-3 justify-center flex-wrap" style={{ marginTop: 32 }}>
+          <QuickActionBar textLabel={PRIMARY_CARE_HERO.ctaTextLabel} />
+          <div className="flex gap-3 justify-center flex-wrap" style={{ marginTop: 14 }}>
             <BookOnlineButton />
-            <Link href="/for-patients/new-patient-registration/" className="btn-primary font-archivo font-[600] transition-colors inline-flex items-center gap-2 rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
-              {NEW_PATIENT_REGISTRATION.buttonLabel} →
-            </Link>
-            <a href={`tel:${PRACTICE_INFO.phoneTel}`} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
-              Call {PRACTICE_INFO.phone}
-            </a>
-            <a href={PRACTICE_INFO.smsHref} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
-              {PRIMARY_CARE_HERO.ctaTextLabel}
-            </a>
             <Link href={PRIMARY_CARE_HERO.ctaBookHref} className="font-archivo font-[600] text-vbam-atlantic border border-vbam-atlantic/30 hover:border-vbam-atlantic/60 transition-colors rounded-full" style={{ fontSize: 14, padding: '14px 28px' }}>
               {PRIMARY_CARE_HERO.ctaBookLabel}
             </Link>

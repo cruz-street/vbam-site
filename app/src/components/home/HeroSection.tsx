@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { HERO } from '@/content/home';
 import LinkPhrase from '@/components/shared/LinkPhrase';
+import QuickActionBar from '@/components/shared/QuickActionBar';
 import { DOCTORS } from '@/content/doctors';
 import { BOOK_ONLINE } from '@/lib/contact';
 
@@ -62,6 +63,7 @@ export default function HeroSection() {
         // so the face lands as the eye settles below the wordmark.
         .add(portraitRef.current!, { translateY: ['28px', '0px'], scale: [0.94, 1], opacity: [0, 1], duration: 950 }, 880)
         .add(ledeRef.current!,  { translateY: ['14px', '0px'],  opacity: [0, 1], duration: 650 }, 1080)
+        .add(`#hero-quick .hero-q`, { translateY: ['12px', '0px'], opacity: [0, 1], delay: stagger(100), duration: 600 }, 1000)
         .add(`#hero-ctas .hero-btn`, { translateY: ['12px', '0px'], opacity: [0, 1], delay: stagger(120), duration: 600 }, 1260);
 
       // ── Wave underline draws in after "Adult Medicine" ────────
@@ -230,6 +232,11 @@ export default function HeroSection() {
           {HERO.tagline}
         </p>
 
+        {/* Phones only: Register / Call / Text inside the first screen. Desktop keeps the header button and the hero buttons below. */}
+        <div id="hero-quick" className="md:hidden mx-auto" style={{ maxWidth: 360 }}>
+          <QuickActionBar compact />
+        </div>
+
         {/* Shoreline — full-width horizon line; sits in the gap below the tagline
             so it never crosses the text, regardless of content above it. */}
         <div
@@ -292,6 +299,13 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div id="hero-ctas" ref={ctasRef} className="flex gap-3 justify-center flex-wrap" style={{ marginTop: 36 }}>
+          <Link
+            href="/for-patients/new-patient-registration/"
+            className="hero-btn btn-register-cta font-archivo text-[15px] font-[700] px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2"
+            style={{ opacity: 0 }}
+          >
+            {HERO.cta1} →
+          </Link>
           <a
             href={BOOK_ONLINE.href}
             target="_blank"
@@ -301,13 +315,6 @@ export default function HeroSection() {
           >
             {BOOK_ONLINE.label} →
           </a>
-          <Link
-            href="/for-patients/new-patient-registration/"
-            className="hero-btn btn-primary font-archivo text-[14px] font-[600] px-6 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
-            style={{ opacity: 0 }}
-          >
-            {HERO.cta1} →
-          </Link>
           <Link
             href="/contact/#schedule"
             className="hero-btn font-archivo text-[14px] font-[600] text-vbam-atlantic px-6 py-3.5 rounded-full border border-vbam-atlantic/20 hover:border-vbam-atlantic/50 transition-colors"
