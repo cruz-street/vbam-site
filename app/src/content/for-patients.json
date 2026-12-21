@@ -126,9 +126,9 @@
   },
   "newPatientRegistration": {
     "buttonLabel": "Start New Patient Registration",
-    "formUrl": "https://webapp.yosicare.com/?pid=365503",
+    "formUrl": "https://webapp.yosicare.com/?pid=365501",
     "formId": "yosi-365503",
-    "pediatricsFormUrl": "https://webapp.yosicare.com/?pid=365504",
+    "pediatricsFormUrl": "https://webapp.yosicare.com/?pid=365502",
     "pediatricsFormId": "yosi-365504",
     "hero": {
       "eyebrow": "New Patient Registration",

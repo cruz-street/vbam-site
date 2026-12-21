@@ -26,7 +26,7 @@ Newest entry first.
 
 ## 2026-12-14 — New patient registration moves from Jotform to Yosi; thank-you page counts completions
 
-**Decision:** The registration page drops the Jotform iframe and shows a button that opens Yosi's hosted form (`https://webapp.yosicare.com/?pid=365503`) in a new tab. Clicking pushes `registration_start`. Yosi redirects patients to `/for-patients/new-patient-registration/thank-you/` after they submit; that page pushes one `registration_submit` (`practice: 'vbam'`, `form_id: 'yosi-365503'`) per browser session (sessionStorage) and then calls `history.replaceState` to the clean path. Page is noindex, nofollow, absent from the sitemap and nav. Authorised by Jesse Cruz 2026-12-14 at Alex Robbins's request.
+**Decision:** The registration page drops the Jotform iframe and shows a button that opens Yosi's hosted form (`https://webapp.yosicare.com/?pid=365501`) in a new tab. Clicking pushes `registration_start`. Yosi redirects patients to `/for-patients/new-patient-registration/thank-you/` after they submit; that page pushes one `registration_submit` (`practice: 'vbam'`, `form_id: 'yosi-365503'`) per browser session (sessionStorage) and then calls `history.replaceState` to the clean path. Page is noindex, nofollow, absent from the sitemap and nav. Authorised by Jesse Cruz 2026-12-14 at Alex Robbins's request.
 
 **Why:** Yosi's web form cannot be iframed, so a link is the only option. Reusing the Jotform event names and `form_id` pattern keeps existing GA4 and Ads conversions working. The thank-you page never reads `location.search` or `location.hash` because Yosi may append parameters we cannot see, and stripping the URL keeps them out of GA4 `page_location`. Count only: no names, values or PHI.
 
