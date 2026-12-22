@@ -2,6 +2,43 @@
 
 Newest entry first.
 
+## 2026-12-14 — Thank-you strip: evergreen square image-only cards; "Register another person"
+
+**Decision:** The social strip shows 3 image-only square (1:1) cards (1:1 for VBAM per Alex; VBP uses 4:5) (Meet Dr. Stewart, a patient testimonial with no name or photo, Annual Physical), each linking to the practice's Facebook page, with the small Facebook and Instagram links kept in the header row. Seasonal graphics (Mammograms at 40) and graphics with a phone number baked in are left out. The two carousel slides are native squares and are shown as-is; the testimonial, only approved at 4:5, is padded to square with the brand Foam colour rather than cropped. The thank-you card gains a secondary "Register another person" button (adults of any household can register another adult) that reuses the Yosi link, fires `registration_start` with `link_location: 'thank_you_register_another'`, and clears the sessionStorage "counted" flag.
+
+**Why:** Evergreen content does not go stale on a page that stays live. Showing the full approved graphic avoids cutting text. Clearing the flag lets a second completed registration in the same session count.
+
+**Caveats:** The link opens in a new tab with `noopener`, and a new tab starts with empty sessionStorage, so the redirect back to the thank-you page in that tab counts regardless; the clear only matters if the patient comes back in the original tab. The testimonial graphic says "23 reviews and counting" and will date. The two carousel slides still show their slide-position dots.
+
+---
+
+## 2026-12-14 — Thank-you page: one-number contact buttons and a static social strip
+
+**Decision:** The thank-you page offers Call and Text icon buttons with the shared number printed once, and no "keep medical details out of texts" line. A "Follow along" strip shows 4 static images served from `public/images/social/` that link to the practice's own Facebook page (plus Facebook and Instagram links). Images and links live in `content/social-strip.json` so they can be rotated.
+
+**Why:** Alex confirmed texting through Yosi's secure messaging is fine, and call and text are one number after the port, so repeating it would be noise. The strip keeps HIPAA-safe rules: static self-hosted images only, no embeds, third-party scripts, pixels or comment feeds, and no hotlinking.
+
+**Alternatives considered:** Reusing `SocialFeedSection` (Meta API fetch, images hotlinked from Meta's CDN, third-party requests). Embedding the Facebook Page plugin (already used on home via `FacebookUpdates`; an iframe to facebook.com, not acceptable here). Linking images to individual post permalinks (not guessed, not available).
+
+**Notes:** The GTM base container loads on every page including the thank-you page, which is needed for the `registration_submit` event. Any pixel tags in GTM would fire there too; check the GTM triggers exclude this page for ad pixels. Image picks are graphics only (no people, no legible patient data).
+
+---
+
+## 2026-12-14 — New patient registration moves from Jotform to Yosi; thank-you page counts completions
+
+**Decision:** The registration page drops the Jotform iframe and shows a button that opens Yosi's hosted form (`https://webapp.yosicare.com/?pid=365501`) in a new tab. Clicking pushes `registration_start`. Yosi redirects patients to `/for-patients/new-patient-registration/thank-you/` after they submit; that page pushes one `registration_submit` (`practice: 'vbam'`, `form_id: 'yosi-365503'`) per browser session (sessionStorage) and then calls `history.replaceState` to the clean path. Page is noindex, nofollow, absent from the sitemap and nav. Authorised by Jesse Cruz 2026-12-14 at Alex Robbins's request.
+
+**Why:** Yosi's web form cannot be iframed, so a link is the only option. Reusing the Jotform event names and `form_id` pattern keeps existing GA4 and Ads conversions working. The thank-you page never reads `location.search` or `location.hash` because Yosi may append parameters we cannot see, and stripping the URL keeps them out of GA4 `page_location`. Count only: no names, values or PHI.
+
+**Alternatives considered:** Keeping Jotform alongside Yosi (two intake systems, split counts). Embedding Yosi's scheduling widget as on `/contact/` (a different Yosi product, not the registration form). Counting on button click only (counts starts, not completions). Appending UTMs to the Yosi link (rejected: Yosi's handling of unknown parameters is unverified).
+
+**Consequences and open items:**
+- Counting depends on Yosi's redirect being configured to the thank-you URL. A patient who closes the tab before the redirect is not counted. Not tested against live Yosi.
+- Attribution across the Yosi hop (ad click to completed registration) depends on a GA4 referral exclusion for `webapp.yosicare.com`, set in GA4 admin (Alex or Jesse). Without it a returning patient can start a new session attributed to Yosi as a referral. `click-attribution.ts` still captures UTMs site-wide but nothing forwards them into Yosi, so Yosi's own records carry no UTM data.
+- `registration_submit` fired by Jotform previously carried `form_id: 262025447324048`; Yosi uses `yosi-365503`. Reports that filter on the old id need updating.
+- Reassurance copy no longer claims HIPAA-compliant encryption: no Yosi security claim has been sourced.
+- Careers keeps its Jotform embed (`CareersRoles`, `careers.json`).
+
 ---
 
 ## 2026-10-09 — Replace the Klara link with a plain "Text or call us" pop-up

@@ -1,6 +1,33 @@
 # Registration attribution — what actually measures what
 
-## GTM/GA4 sees the landing, not the registration
+## Current flow (from 2026-12-14): Yosi
+
+New patient registration is Yosi's hosted form, opened from a button on
+`/for-patients/new-patient-registration/`. It cannot be iframed, so no UTMs or
+click IDs are forwarded into it; the Yosi link is used exactly as configured.
+
+GTM (`GTM-WRKLM7XK`) / GA4 (`G-TC69FM6KEW`) counts, count only, no PHI:
+
+- `registration_start`: button click `{practice:'vbam', form_id:'yosi-365503'}`.
+- `registration_submit`: fires once per browser session on the thank-you page
+  `/for-patients/new-patient-registration/thank-you/`, which Yosi redirects to
+  after submit. The page never reads the query string or hash and rewrites the
+  URL to the clean path.
+
+Attribution across the Yosi hop needs a **GA4 referral exclusion for
+`webapp.yosicare.com`** (GA4 admin, Data streams, Configure tag settings, List
+unwanted referrals); without it the return trip can start a new session credited
+to Yosi. `click-attribution.ts` still captures UTMs and click IDs site-wide into
+localStorage (careers form still uses them), but they do not reach Yosi.
+
+---
+
+## Historical (Jotform, until 2026-12-14)
+
+Everything below describes the retired Jotform registration flow. It still
+applies to the careers Jotform embed where noted.
+
+## GTM/GA4 sees the landing, not the registration (historical)
 
 A UTM-tagged link flows through the existing GTM container (`GTM-WRKLM7XK`)
 with no tag changes required — GA4 (`G-TC69FM6KEW`) picks it up automatically
@@ -12,7 +39,7 @@ is a Jotform iframe (`JotformEmbed.tsx`) that pushes no `dataLayer`
 submission event, so GA4 structurally cannot see a completed registration —
 only the landing.
 
-## Completed-registration attribution comes from click-attribution.ts
+## Completed-registration attribution comes from click-attribution.ts (historical: Jotform hidden fields)
 
 Real registration-level attribution comes from `app/src/lib/click-attribution.ts`
 + `ClickAttribution.tsx` (merged in PR #16, extended 2026-09-14 with referrer
