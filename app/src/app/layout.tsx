@@ -7,6 +7,7 @@ import MessageUsButton from "@/components/MessageUsButton";
 import ClickAttribution from "@/components/ClickAttribution";
 import ContactCardTracking from "@/components/ContactCardTracking";
 import BookOnlineTracking from "@/components/BookOnlineTracking";
+import FullLoadIntakeLinks from "@/components/FullLoadIntakeLinks";
 import Script from "next/script";
 
 const fraunces = Fraunces({
@@ -103,6 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ClickAttribution />
         <ContactCardTracking />
         <BookOnlineTracking />
+        <FullLoadIntakeLinks />
         <Header />
         {children}
         <Footer />
