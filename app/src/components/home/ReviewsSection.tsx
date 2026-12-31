@@ -50,7 +50,9 @@ export default function ReviewsSection() {
   // Business Profile reviews (see scripts/fetch-marketing-content.ts). Flip `showReviewsSection` to false in home.json to hide.
   if (!SHOW_REVIEWS_SECTION) return null;
 
-  const hasReviews = REVIEWS.reviews.length > 0;
+  // Privacy decision 12/28/2026 (Jesse): show rating, count and Google link only.
+  // Reviewer names and review text are not rendered.
+  const hasReviews = REVIEWS.totalRatings > 0;
   const profileUrl = REVIEWS.profileUrl ?? REVIEWS_SECTION.emptyCtaHref;
 
   return (
@@ -97,50 +99,12 @@ export default function ReviewsSection() {
               </div>
             </ScrollReveal>
 
-            {/* Carousel — native horizontal scroll-snap (swipe on mobile, no JS library) */}
-            <ScrollReveal delay={140}>
-              <div
-                className="flex gap-5 overflow-x-auto pb-4 -mx-5 px-5 sm:-mx-8 sm:px-8 md:-mx-12 md:px-12"
-                style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'thin', WebkitOverflowScrolling: 'touch' }}
-              >
-                {REVIEWS.reviews.map((r, i) => (
-                  <article
-                    key={`${r.author}-${i}`}
-                    className="rounded-lg bg-white border border-vbam-atlantic/[.08] flex flex-col shrink-0"
-                    style={{ padding: '24px 22px', width: 'min(82vw, 340px)', scrollSnapAlign: 'start' }}
-                  >
-                    <div className="flex items-center justify-between" style={{ marginBottom: 12 }}>
-                      <StarRow rating={r.rating} />
-                      <GoogleG size={15} />
-                    </div>
-                    <p
-                      className="font-inter font-[300] text-vbam-atlantic/[.84] flex-1"
-                      style={{
-                        fontSize: 15, lineHeight: 1.65, marginBottom: 18,
-                        display: '-webkit-box', WebkitLineClamp: 7, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-                      }}
-                    >
-                      &ldquo;{r.text}&rdquo;
-                    </p>
-                    <div className="pt-3 border-t border-vbam-atlantic/[.06]">
-                      <p className="font-archivo font-[600] text-vbam-atlantic" style={{ fontSize: 13 }}>
-                        {r.author}
-                      </p>
-                      <p className="font-inter text-vbam-atlantic/[.5]" style={{ fontSize: 11, marginTop: 2 }}>
-                        Vero Beach Adult Medicine · Google{r.relativeTime ? ` · ${r.relativeTime}` : ''}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </ScrollReveal>
-
             <ScrollReveal delay={180}>
               <div className="text-center" style={{ marginTop: 36 }}>
                 <a href={profileUrl} target="_blank" rel="noopener noreferrer"
                   className="font-archivo font-[600] text-vbam-atlantic hover:text-vbam-inlet transition-colors inline-block"
                   style={{ fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-                  Read more on Google →
+                  Leave a Google review →
                 </a>
               </div>
             </ScrollReveal>
